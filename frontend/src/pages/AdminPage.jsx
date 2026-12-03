@@ -8,10 +8,12 @@ import {
   LayoutDashboard,
   Lock,
   PackageCheck,
+  Pencil,
   Plus,
   ShoppingBag,
   Trash2,
   Users,
+  X,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Badge from '../components/common/Badge';
@@ -93,13 +95,16 @@ export default function AdminPage() {
     deleteProduct,
     addCategory,
     updateOrderStatus,
+    showToast,
   } = useStore();
 
   const [activeTab, setActiveTab] = useState('overview');
+  const [signingInAdmin, setSigningInAdmin] = useState(false);
+  const [busyAction, setBusyAction] = useState(false);
 
   const [productForm, setProductForm] = useState({
     name: '',
-    category: categories[0]?.slug || 'plush-bouquets',
+    category: categories[0]?.slug || 'floral-bouquets',
     price: '',
     stock: '10',
     image: SAMPLE_IMAGES[0].value,
@@ -107,6 +112,15 @@ export default function AdminPage() {
     isFeatured: true,
   });
   const [productErrors, setProductErrors] = useState({});
+
+  const [editingProduct, setEditingProduct] = useState(null);
+  const [editForm, setEditForm] = useState({
+    name: '',
+    price: '',
+    stock: '',
+    badge: '',
+    shortDescription: '',
+  });
 
   const [catForm, setCatForm] = useState({ name: '', tagline: '', description: '' });
   const [catError, setCatError] = useState('');
@@ -134,6 +148,17 @@ export default function AdminPage() {
     return { totalSales, lowStockItems, categoryTotals, maxCategoryRev };
   }, [orders, products, categories]);
 
+  const handleAdminSignIn = async () => {
+    setSigningInAdmin(true);
+    try {
+      await login({ roleOverride: 'admin' });
+    } catch (err) {
+      showToast(err.message || 'Unable to sign in as Admin', 'neutral');
+    } finally {
+      setSigningInAdmin(false);
+    }
+  };
+
   if (!currentUser || currentUser.role !== 'admin') {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center animate-fade-up">
@@ -148,15 +173,16 @@ export default function AdminPage() {
             Admin Studio Restricted
           </h1>
           <p className="text-sm leading-relaxed text-charcoal-muted">
-            Only authorized Aakaar administrators can manage products, inventory, orders, and reports. Sign in with an admin role to continue.
+            Only authorized Aakaar administrators can manage products, inventory, orders, and reports. Sign in with an admin JWT session to continue.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <button
               type="button"
-              onClick={() => login({ email: 'admin@aakaar.studio', roleOverride: 'admin' })}
+              disabled={signingInAdmin}
+              onClick={handleAdminSignIn}
               className="btn-primary text-xs"
             >
-              Sign In as Demo Admin
+              {signingInAdmin ? 'Authenticating...' : 'Sign In as Demo Admin'}
             </button>
             <Link to="/auth" className="btn-secondary text-xs">
               Go to Login Page
@@ -167,7 +193,7 @@ export default function AdminPage() {
     );
   }
 
-  const handleAddProduct = (e) => {
+  const handleAddProduct = async (e) => {
     e.preventDefault();
     const errs = validateProductForm(productForm);
     if (Object.keys(errs).length > 0) {
@@ -175,27 +201,76 @@ export default function AdminPage() {
       return;
     }
     setProductErrors({});
-    addProduct(productForm);
-    setProductForm({
-      name: '',
-      category: categories[0]?.slug || 'plush-bouquets',
-      price: '',
-      stock: '10',
-      image: SAMPLE_IMAGES[0].value,
-      shortDescription: '',
-      isFeatured: true,
+    setBusyAction(true);
+    try {
+      await addProduct(productForm);
+      setProductForm({
+        name: '',
+        category: categories[0]?.slug || 'floral-bouquets',
+        price: '',
+        stock: '10',
+        image: SAMPLE_IMAGES[0].value,
+        shortDescription: '',
+        isFeatured: true,
+      });
+    } catch (err) {
+      showToast(err.message || 'Could not add product', 'neutral');
+    } finally {
+      setBusyAction(false);
+    }
+  };
+
+  const openEditModal = (product) => {
+    setEditingProduct(product);
+    setEditForm({
+      name: product.name,
+      price: String(product.price),
+      stock: String(product.stock),
+      badge: product.badge || '',
+      shortDescription: product.shortDescription,
     });
   };
 
-  const handleAddCategory = (e) => {
+  const handleSaveEdit = async (e) => {
+    e.preventDefault();
+    if (!editingProduct) return;
+    if (!editForm.name.trim() || Number(editForm.price) <= 0 || Number(editForm.stock) < 0) {
+      showToast('Please enter valid name, price (> 0), and stock (>= 0).', 'neutral');
+      return;
+    }
+    setBusyAction(true);
+    try {
+      await updateProduct(editingProduct.id, {
+        name: editForm.name.trim(),
+        price: Number(editForm.price),
+        stock: Number(editForm.stock),
+        badge: editForm.badge.trim() || null,
+        shortDescription: editForm.shortDescription.trim(),
+      });
+      setEditingProduct(null);
+    } catch (err) {
+      showToast(err.message || 'Update failed', 'neutral');
+    } finally {
+      setBusyAction(false);
+    }
+  };
+
+  const handleAddCategory = async (e) => {
     e.preventDefault();
     if (!catForm.name.trim() || !catForm.tagline.trim()) {
       setCatError('Please enter both category name and tagline.');
       return;
     }
     setCatError('');
-    addCategory(catForm);
-    setCatForm({ name: '', tagline: '', description: '' });
+    setBusyAction(true);
+    try {
+      await addCategory(catForm);
+      setCatForm({ name: '', tagline: '', description: '' });
+    } catch (err) {
+      setCatError(err.message || 'Could not create category');
+    } finally {
+      setBusyAction(false);
+    }
   };
 
   return (
@@ -203,7 +278,7 @@ export default function AdminPage() {
       <SectionHeader
         eyebrow="Aakaar Operations · by Sidhi"
         title="Atelier Admin Dashboard"
-        subtitle="Manage catalog, low-stock chenille inventory, customer orders, and revenue overview."
+        subtitle="Manage PostgreSQL catalog, edit ₹ prices, restock inventory, and advance customer orders."
         align="left"
         action={
           <Link to="/shop" className="btn-secondary px-5 py-2.5 text-xs">
@@ -259,7 +334,7 @@ export default function AdminPage() {
                 <ShoppingBag className="h-4 w-4 text-forest" />
               </div>
               <p className="mt-3 font-serif text-4xl font-semibold text-charcoal">{orders.length}</p>
-              <p className="mt-1 text-[11px] text-charcoal-muted">Live local order ledger</p>
+              <p className="mt-1 text-[11px] text-charcoal-muted">Persisted in PostgreSQL</p>
             </div>
 
             <div className="rounded-2xl border border-ivory-border bg-white/80 p-6 shadow-card">
@@ -270,7 +345,7 @@ export default function AdminPage() {
               <p className="mt-3 font-serif text-4xl font-semibold text-charcoal">
                 {customers.length}
               </p>
-              <p className="mt-1 text-[11px] text-charcoal-muted">Active buyer profiles</p>
+              <p className="mt-1 text-[11px] text-charcoal-muted">Registered buyer accounts</p>
             </div>
 
             <div className="rounded-2xl border border-ivory-border bg-white/80 p-6 shadow-card">
@@ -289,11 +364,9 @@ export default function AdminPage() {
 
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="rounded-3xl border border-ivory-border bg-white/80 p-7 shadow-card lg:col-span-6">
-              <h2 className="font-serif text-2xl font-medium text-charcoal">
-                Revenue by Category
-              </h2>
+              <h2 className="font-serif text-2xl font-medium text-charcoal">Revenue by Category</h2>
               <p className="text-xs text-charcoal-muted">
-                Calculated live from sample + checkout orders in your current session.
+                Calculated live from persisted orders in PostgreSQL.
               </p>
               <div className="mt-6 space-y-4">
                 {metrics.categoryTotals.map((cat) => (
@@ -327,7 +400,7 @@ export default function AdminPage() {
                 </button>
               </div>
               <ul className="mt-5 divide-y divide-ivory-border">
-                {orders.slice(0, 4).map((order) => (
+                {orders.slice(0, 5).map((order) => (
                   <li key={order.id} className="flex items-center justify-between py-3.5 text-sm">
                     <div>
                       <p className="font-medium text-charcoal">
@@ -455,9 +528,9 @@ export default function AdminPage() {
               Show in Homepage Featured Section
             </label>
 
-            <button type="submit" className="btn-primary w-full text-xs">
+            <button type="submit" disabled={busyAction} className="btn-primary w-full text-xs">
               <Plus className="h-4 w-4" />
-              Add to Catalog
+              {busyAction ? 'Saving...' : 'Add to Catalog'}
             </button>
           </form>
 
@@ -481,6 +554,14 @@ export default function AdminPage() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => openEditModal(product)}
+                    className="inline-flex items-center gap-1 rounded-full border border-ivory-border bg-ivory px-3 py-1.5 text-xs font-medium text-charcoal transition hover:border-forest hover:text-forest"
+                  >
+                    <Pencil className="h-3 w-3" />
+                    Edit
+                  </button>
                   <button
                     type="button"
                     onClick={() => updateProduct(product.id, { isFeatured: !product.isFeatured })}
@@ -548,7 +629,7 @@ export default function AdminPage() {
                 className="editorial-input"
               />
             </div>
-            <button type="submit" className="btn-primary w-full text-xs">
+            <button type="submit" disabled={busyAction} className="btn-primary w-full text-xs">
               Create Category
             </button>
           </form>
@@ -666,7 +747,7 @@ export default function AdminPage() {
                   </td>
                   <td className="px-6 py-4 text-xs text-charcoal-muted">{cust.city}</td>
                   <td className="px-6 py-4 text-xs font-medium text-charcoal">
-                    {cust.ordersCount}
+                    {cust.ordersCount ?? 0}
                   </td>
                   <td className="px-6 py-4 text-right font-semibold text-forest">
                     {formatINR(cust.totalSpent)}
@@ -685,7 +766,7 @@ export default function AdminPage() {
               Sales Report Snapshot (Pre-ML)
             </h2>
             <p className="text-xs text-charcoal-muted">
-              Basic revenue summary from frontend sample data. In Phases 6–7, Python, Pandas, and Scikit-learn will power K-Means segmentation, demand forecasting, and recommendations.
+              Live revenue summary from PostgreSQL. In Phases 6–7, Python, Pandas, and Scikit-learn will power K-Means segmentation, demand forecasting, and recommendations.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
@@ -707,6 +788,107 @@ export default function AdminPage() {
                 {formatINR(products.reduce((sum, p) => sum + p.price * p.stock, 0))}
               </p>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Edit Product Modal */}
+      {editingProduct && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/40 p-4 backdrop-blur-xs">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Edit ${editingProduct.name}`}
+            className="w-full max-w-md rounded-3xl border border-ivory-border bg-ivory p-7 shadow-2xl animate-fade-up"
+          >
+            <div className="flex items-center justify-between border-b border-ivory-border pb-4">
+              <h2 className="font-serif text-2xl font-medium text-charcoal">Edit Arrangement</h2>
+              <button
+                type="button"
+                onClick={() => setEditingProduct(null)}
+                aria-label="Close modal"
+                className="rounded-full p-1.5 text-charcoal-muted hover:bg-ivory-dark"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveEdit} className="mt-5 space-y-4">
+              <div>
+                <label className="mb-1 block text-xs font-medium text-charcoal">Name</label>
+                <input
+                  type="text"
+                  required
+                  value={editForm.name}
+                  onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
+                  className="editorial-input"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-charcoal">Price (₹)</label>
+                  <input
+                    type="number"
+                    required
+                    min="1"
+                    value={editForm.price}
+                    onChange={(e) => setEditForm({ ...editForm, price: e.target.value })}
+                    className="editorial-input"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-charcoal">Stock</label>
+                  <input
+                    type="number"
+                    required
+                    min="0"
+                    value={editForm.stock}
+                    onChange={(e) => setEditForm({ ...editForm, stock: e.target.value })}
+                    className="editorial-input"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-medium text-charcoal">Badge</label>
+                <input
+                  type="text"
+                  value={editForm.badge}
+                  onChange={(e) => setEditForm({ ...editForm, badge: e.target.value })}
+                  placeholder="Best Seller"
+                  className="editorial-input"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-medium text-charcoal">
+                  Short Description
+                </label>
+                <textarea
+                  rows={3}
+                  required
+                  value={editForm.shortDescription}
+                  onChange={(e) =>
+                    setEditForm({ ...editForm, shortDescription: e.target.value })
+                  }
+                  className="editorial-input"
+                />
+              </div>
+
+              <div className="flex gap-3 pt-2">
+                <button type="submit" disabled={busyAction} className="btn-primary flex-1 text-xs">
+                  {busyAction ? 'Saving...' : 'Save to PostgreSQL'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEditingProduct(null)}
+                  className="btn-secondary px-5 text-xs"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

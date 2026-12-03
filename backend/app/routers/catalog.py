@@ -77,6 +77,15 @@ def get_product_detail(slug: str, db: Session = Depends(get_db)):
     return product.to_dict()
 
 
+@router.get("/reviews", response_model=list[ReviewOut])
+def list_recent_reviews(
+    limit: int = Query(default=12, ge=1, le=50), db: Session = Depends(get_db)
+):
+    """Fetch recent customer reviews across all products for homepage & showcase."""
+    reviews = db.query(Review).limit(limit).all()
+    return [r.to_dict() for r in reviews]
+
+
 @router.get("/products/{product_id}/reviews", response_model=list[ReviewOut])
 def get_product_reviews(product_id: str, db: Session = Depends(get_db)):
     """Fetch customer reviews for a specific product."""

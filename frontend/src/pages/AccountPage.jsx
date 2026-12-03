@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, LogOut, Package, RotateCcw, Search, Shield, Truck, User } from 'lucide-react';
+import { Check, Loader2, LogOut, Package, RotateCcw, Search, Shield, Truck, User } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Badge from '../components/common/Badge';
 import SectionHeader from '../components/common/SectionHeader';
@@ -8,13 +8,18 @@ import { ORDER_STATUS_FLOW } from '../data/sampleProducts';
 import { formatINR } from '../utils/currency';
 
 export default function AccountPage({ defaultTab = 'profile' }) {
-  const { currentUser, orders, updateProfile, logout, resetDemoData } = useStore();
+  const { currentUser, orders, updateProfile, logout, lookupOrder, resetDemoData } = useStore();
   const [searchParams] = useSearchParams();
   const [activeTab, setActiveTab] = useState(defaultTab);
   const [trackingInput, setTrackingInput] = useState(
     searchParams.get('id') || orders[0]?.id || 'BC-2026-1042'
   );
+  const [trackedOrder, setTrackedOrder] = useState(orders[0] || null);
+  const [trackingError, setTrackingError] = useState('');
+  const [searchingTrack, setSearchingTrack] = useState(false);
+
   const [editingProfile, setEditingProfile] = useState(false);
+  const [savingProfile, setSavingProfile] = useState(false);
   const [profileForm, setProfileForm] = useState({
     name: currentUser?.name || '',
     city: currentUser?.city || '',
@@ -27,7 +32,10 @@ export default function AccountPage({ defaultTab = 'profile' }) {
 
   useEffect(() => {
     const paramId = searchParams.get('id');
-    if (paramId) setTrackingInput(paramId);
+    if (paramId) {
+      setTrackingInput(paramId);
+      setActiveTab('tracking');
+    }
   }, [searchParams]);
 
   useEffect(() => {
@@ -40,7 +48,39 @@ export default function AccountPage({ defaultTab = 'profile' }) {
     }
   }, [currentUser]);
 
-  if (!currentUser) {
+  useEffect(() => {
+    if (activeTab !== 'tracking' || !trackingInput.trim()) return;
+    let cancelled = false;
+    setSearchingTrack(true);
+    setTrackingError('');
+    lookupOrder(trackingInput.trim())
+      .then((res) => {
+        if (!cancelled) setTrackedOrder(res);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          const localMatch = orders.find(
+            (o) =>
+              o.id.toLowerCase() === trackingInput.trim().toLowerCase() ||
+              o.trackingCode.toLowerCase() === trackingInput.trim().toLowerCase()
+          );
+          if (localMatch) {
+            setTrackedOrder(localMatch);
+          } else {
+            setTrackedOrder(null);
+            setTrackingError(`No order found matching "${trackingInput.trim()}".`);
+          }
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setSearchingTrack(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeTab, trackingInput, lookupOrder, orders]);
+
+  if (!currentUser && activeTab !== 'tracking') {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center animate-fade-up">
         <div className="rounded-3xl border border-ivory-border bg-white/85 p-10 shadow-card">
@@ -49,37 +89,44 @@ export default function AccountPage({ defaultTab = 'profile' }) {
           <p className="mt-2 text-sm text-charcoal-muted">
             Access your profile, past handmade orders, and live shipment tracking.
           </p>
-          <Link to="/auth" className="btn-primary mt-6 text-xs">
-            Go to Sign In
-          </Link>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link to="/auth" className="btn-primary text-xs">
+              Go to Sign In
+            </Link>
+            <button
+              type="button"
+              onClick={() => setActiveTab('tracking')}
+              className="btn-secondary text-xs"
+            >
+              Track Order as Guest
+            </button>
+          </div>
         </div>
       </div>
     );
   }
 
   const customerOrders =
-    currentUser.role === 'admin'
+    currentUser?.role === 'admin'
       ? orders
       : orders.filter(
           (o) =>
             !o.customerEmail ||
-            o.customerEmail.toLowerCase() === currentUser.email.toLowerCase()
+            o.customerEmail.toLowerCase() === currentUser?.email?.toLowerCase()
         );
 
-  const visibleOrders = customerOrders.length > 0 ? customerOrders : orders;
+  const visibleOrders = customerOrders;
 
-  const trackedOrder =
-    orders.find(
-      (o) =>
-        o.id.toLowerCase() === trackingInput.trim().toLowerCase() ||
-        o.trackingCode.toLowerCase() === trackingInput.trim().toLowerCase()
-    ) || orders[0];
-
-  const handleProfileSave = (e) => {
+  const handleProfileSave = async (e) => {
     e.preventDefault();
     if (!profileForm.name.trim()) return;
-    updateProfile(profileForm);
-    setEditingProfile(false);
+    setSavingProfile(true);
+    try {
+      await updateProfile(profileForm);
+      setEditingProfile(false);
+    } finally {
+      setSavingProfile(false);
+    }
   };
 
   return (
@@ -87,28 +134,34 @@ export default function AccountPage({ defaultTab = 'profile' }) {
       <SectionHeader
         eyebrow="Customer Portal"
         title="My Atelier Account"
-        subtitle="Manage your profile, inspect past handmade arrangements, and follow studio shipping updates."
+        subtitle="Manage your profile, inspect past handmade arrangements, and follow live studio shipping updates."
         align="left"
         action={
-          <div className="flex flex-wrap gap-2">
-            {currentUser.role === 'admin' && (
-              <Link to="/admin" className="btn-primary px-4 py-2 text-xs">
-                <Shield className="h-3.5 w-3.5" />
-                Open Admin Panel
-              </Link>
-            )}
-            <button type="button" onClick={logout} className="btn-secondary px-4 py-2 text-xs">
-              <LogOut className="h-3.5 w-3.5" />
-              Sign Out
-            </button>
-          </div>
+          currentUser && (
+            <div className="flex flex-wrap gap-2">
+              {currentUser.role === 'admin' && (
+                <Link to="/admin" className="btn-primary px-4 py-2 text-xs">
+                  <Shield className="h-3.5 w-3.5" />
+                  Open Admin Panel
+                </Link>
+              )}
+              <button type="button" onClick={logout} className="btn-secondary px-4 py-2 text-xs">
+                <LogOut className="h-3.5 w-3.5" />
+                Sign Out
+              </button>
+            </div>
+          )
         }
       />
 
       <div className="mb-8 flex flex-wrap gap-2 border-b border-ivory-border pb-4">
         {[
-          { id: 'profile', label: 'Profile', icon: User },
-          { id: 'orders', label: `My Orders (${visibleOrders.length})`, icon: Package },
+          ...(currentUser
+            ? [
+                { id: 'profile', label: 'Profile', icon: User },
+                { id: 'orders', label: `My Orders (${visibleOrders.length})`, icon: Package },
+              ]
+            : []),
           { id: 'tracking', label: 'Order Tracking', icon: Truck },
         ].map((tab) => {
           const Icon = tab.icon;
@@ -131,7 +184,7 @@ export default function AccountPage({ defaultTab = 'profile' }) {
         })}
       </div>
 
-      {activeTab === 'profile' && (
+      {activeTab === 'profile' && currentUser && (
         <div className="grid gap-8 md:grid-cols-2">
           <div className="rounded-3xl border border-ivory-border bg-white/80 p-7 shadow-card space-y-4">
             <div className="flex items-center justify-between">
@@ -163,7 +216,9 @@ export default function AccountPage({ defaultTab = 'profile' }) {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-charcoal-muted">Default Delivery Address</label>
+                  <label className="mb-1 block text-xs text-charcoal-muted">
+                    Default Delivery Address
+                  </label>
                   <input
                     type="text"
                     value={profileForm.address}
@@ -172,8 +227,8 @@ export default function AccountPage({ defaultTab = 'profile' }) {
                   />
                 </div>
                 <div className="flex gap-2 pt-2">
-                  <button type="submit" className="btn-primary px-5 py-2 text-xs">
-                    Save Changes
+                  <button type="submit" disabled={savingProfile} className="btn-primary px-5 py-2 text-xs">
+                    {savingProfile ? 'Saving...' : 'Save Changes'}
                   </button>
                   <button
                     type="button"
@@ -229,7 +284,7 @@ export default function AccountPage({ defaultTab = 'profile' }) {
             </p>
             <div className="border-t border-ivory-border pt-4">
               <p className="text-xs text-charcoal-muted">
-                All edits, orders, and reviews in Phase 2 persist in your browser storage.
+                Signed-in profile, orders, and reviews sync live with FastAPI + PostgreSQL.
               </p>
               <button
                 type="button"
@@ -237,69 +292,81 @@ export default function AccountPage({ defaultTab = 'profile' }) {
                 className="btn-ghost mt-2 px-3 py-1.5 text-xs text-charcoal-muted hover:text-forest"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                Reset Demo Store Data
+                Reset Local Session & Refresh
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {activeTab === 'orders' && (
+      {activeTab === 'orders' && currentUser && (
         <div className="space-y-6">
-          {visibleOrders.map((order) => (
-            <div
-              key={order.id}
-              className="rounded-3xl border border-ivory-border bg-white/80 p-6 sm:p-7 shadow-card"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ivory-border pb-4">
-                <div>
-                  <p className="text-xs text-charcoal-muted">
-                    Order #{order.id} · Placed {order.date}
-                  </p>
-                  <p className="mt-1 font-serif text-2xl font-medium text-charcoal">
-                    {formatINR(order.total)}
-                  </p>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Badge tone={order.status === 'Delivered' ? 'sage' : 'blush'}>
-                    {order.status}
-                  </Badge>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setTrackingInput(order.id);
-                      setActiveTab('tracking');
-                    }}
-                    className="btn-secondary px-4 py-2 text-xs"
-                  >
-                    Track Shipment
-                  </button>
-                </div>
-              </div>
-
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                {order.items.map((item, idx) => (
-                  <div key={`${item.name}-${idx}`} className="flex items-center gap-3">
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="h-16 w-16 rounded-xl border border-ivory-border object-cover"
-                    />
-                    <div className="text-sm">
-                      <p className="font-medium text-charcoal">{item.name}</p>
-                      <p className="text-xs text-charcoal-muted">
-                        {item.variant} · Qty {item.quantity}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+          {visibleOrders.length === 0 ? (
+            <div className="rounded-3xl border border-ivory-border bg-ivory-dark/50 px-6 py-14 text-center">
+              <h2 className="font-serif text-3xl text-charcoal">No orders placed yet</h2>
+              <p className="mt-2 text-sm text-charcoal-muted">
+                Browse our handmade bouquets and floral lamps to place your first order.
+              </p>
+              <Link to="/shop" className="btn-primary mt-6 text-xs">
+                Shop Arrangements
+              </Link>
             </div>
-          ))}
+          ) : (
+            visibleOrders.map((order) => (
+              <div
+                key={order.id}
+                className="rounded-3xl border border-ivory-border bg-white/80 p-6 sm:p-7 shadow-card"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ivory-border pb-4">
+                  <div>
+                    <p className="text-xs text-charcoal-muted">
+                      Order #{order.id} · Placed {order.date}
+                    </p>
+                    <p className="mt-1 font-serif text-2xl font-medium text-charcoal">
+                      {formatINR(order.total)}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Badge tone={order.status === 'Delivered' ? 'sage' : 'blush'}>
+                      {order.status}
+                    </Badge>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTrackingInput(order.id);
+                        setActiveTab('tracking');
+                      }}
+                      className="btn-secondary px-4 py-2 text-xs"
+                    >
+                      Track Shipment
+                    </button>
+                  </div>
+                </div>
+
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {order.items.map((item, idx) => (
+                    <div key={`${item.name}-${idx}`} className="flex items-center gap-3">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="h-16 w-16 rounded-xl border border-ivory-border object-cover"
+                      />
+                      <div className="text-sm">
+                        <p className="font-medium text-charcoal">{item.name}</p>
+                        <p className="text-xs text-charcoal-muted">
+                          {item.variant} · Qty {item.quantity}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))
+          )}
         </div>
       )}
 
-      {activeTab === 'tracking' && trackedOrder && (
+      {activeTab === 'tracking' && (
         <div className="space-y-8">
           <div className="rounded-3xl border border-ivory-border bg-white/80 p-6 sm:p-8 shadow-card">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -308,7 +375,7 @@ export default function AccountPage({ defaultTab = 'profile' }) {
                   Track Your Arrangement
                 </h2>
                 <p className="text-xs text-charcoal-muted">
-                  Enter any order ID (e.g., <code className="text-forest">{orders[0]?.id}</code>)
+                  Enter any Order ID (e.g., <code className="text-forest">BC-2026-1042</code>) or Tracking Code
                 </p>
               </div>
               <div className="relative flex w-full max-w-xs items-center">
@@ -323,37 +390,56 @@ export default function AccountPage({ defaultTab = 'profile' }) {
               </div>
             </div>
 
-            <div className="mt-8 rounded-2xl border border-ivory-border bg-ivory-dark/50 p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-charcoal-muted">
-                <span>
-                  Order <strong className="text-charcoal">{trackedOrder.id}</strong> · Tracking{' '}
-                  <strong className="text-charcoal">{trackedOrder.trackingCode}</strong>
-                </span>
-                <span>Estimated Delivery: {trackedOrder.estimatedDelivery}</span>
+            {searchingTrack && (
+              <div className="mt-6 flex items-center gap-2 text-xs text-charcoal-muted">
+                <Loader2 className="h-4 w-4 animate-spin text-forest" />
+                Checking live order status...
               </div>
+            )}
 
-              <div className="mt-8 grid gap-4 sm:grid-cols-4">
-                {ORDER_STATUS_FLOW.map((step, index) => {
-                  const completed = index <= trackedOrder.stepIndex;
-                  return (
-                    <div key={step} className="flex items-center gap-3 sm:flex-col sm:items-start">
-                      <div
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-xs font-semibold ${
-                          completed
-                            ? 'border-forest bg-forest text-ivory'
-                            : 'border-ivory-border bg-white text-charcoal-soft'
-                        }`}
-                      >
-                        {completed ? <Check className="h-4 w-4" /> : index + 1}
+            {trackingError && !searchingTrack && (
+              <p className="mt-6 rounded-2xl bg-blush-light/60 px-4 py-3 text-xs text-charcoal">
+                {trackingError}
+              </p>
+            )}
+
+            {trackedOrder && (
+              <div className="mt-8 rounded-2xl border border-ivory-border bg-ivory-dark/50 p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-charcoal-muted">
+                  <span>
+                    Order <strong className="text-charcoal">{trackedOrder.id}</strong> · Tracking{' '}
+                    <strong className="text-charcoal">{trackedOrder.trackingCode}</strong>
+                  </span>
+                  <span>Estimated Delivery: {trackedOrder.estimatedDelivery}</span>
+                </div>
+
+                <div className="mt-8 grid gap-4 sm:grid-cols-4">
+                  {ORDER_STATUS_FLOW.map((step, index) => {
+                    const completed = index <= trackedOrder.stepIndex;
+                    return (
+                      <div key={step} className="flex items-center gap-3 sm:flex-col sm:items-start">
+                        <div
+                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-xs font-semibold ${
+                            completed
+                              ? 'border-forest bg-forest text-ivory'
+                              : 'border-ivory-border bg-white text-charcoal-soft'
+                          }`}
+                        >
+                          {completed ? <Check className="h-4 w-4" /> : index + 1}
+                        </div>
+                        <p
+                          className={`text-xs font-semibold ${
+                            completed ? 'text-forest' : 'text-charcoal-muted'
+                          }`}
+                        >
+                          {step}
+                        </p>
                       </div>
-                      <p className={`text-xs font-semibold ${completed ? 'text-forest' : 'text-charcoal-muted'}`}>
-                        {step}
-                      </p>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       )}

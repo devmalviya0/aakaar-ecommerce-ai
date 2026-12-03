@@ -15,6 +15,9 @@ class Settings(BaseSettings):
     admin_email: str = "admin@aakaar.studio"
     admin_password: str = "AakaarAdmin@2026"
     database_url: str = "postgresql+psycopg://aakaar:aakaar_dev_pw@localhost:5432/aakaar_db"
+    payment_provider: str = "razorpay"
+    razorpay_key_id: str = ""
+    stripe_publishable_key: str = ""
 
     model_config = SettingsConfigDict(
         env_file=str(BASE_DIR / ".env"),

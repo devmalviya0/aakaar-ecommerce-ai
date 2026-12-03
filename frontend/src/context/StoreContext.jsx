@@ -1,12 +1,12 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
   CATEGORIES as SEED_CATEGORIES,
-  ORDER_STATUS_FLOW,
   PRODUCTS as SEED_PRODUCTS,
   SAMPLE_CUSTOMERS as SEED_CUSTOMERS,
   SAMPLE_ORDERS as SEED_ORDERS,
   TESTIMONIALS as SEED_REVIEWS,
 } from '../data/sampleProducts';
+import { apiClient, getAuthToken, setAuthToken } from '../services/apiClient';
 import { clearAllStored, loadStored, saveStored } from '../services/storageService';
 import { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING_FEE } from '../utils/currency';
 
@@ -25,15 +25,6 @@ const DEFAULT_CART = [
   },
 ];
 
-const DEFAULT_USER = {
-  id: 'cust-1',
-  name: 'Ananya Sharma',
-  email: 'ananya.sharma@example.com',
-  role: 'customer',
-  city: 'Bengaluru',
-  address: '14 Indiranagar, 12th Main, Bengaluru 560038',
-};
-
 export function StoreProvider({ children }) {
   const [products, setProducts] = useState(() => loadStored('products', SEED_PRODUCTS));
   const [categories, setCategories] = useState(() => loadStored('categories', SEED_CATEGORIES));
@@ -45,12 +36,14 @@ export function StoreProvider({ children }) {
       SEED_REVIEWS.map((r) => ({ ...r, productId: 'bc-001' }))
     )
   );
-  const [currentUser, setCurrentUser] = useState(() => loadStored('user', DEFAULT_USER));
+  const [currentUser, setCurrentUser] = useState(() => loadStored('user', null));
   const [cart, setCart] = useState(() => loadStored('cart', DEFAULT_CART));
   const [wishlistIds, setWishlistIds] = useState(() =>
     loadStored('wishlist', ['bc-002', 'bc-004'])
   );
 
+  const [isCatalogLoading, setIsCatalogLoading] = useState(true);
+  const [apiConnected, setApiConnected] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [toast, setToast] = useState(null);
 
@@ -63,13 +56,59 @@ export function StoreProvider({ children }) {
   useEffect(() => saveStored('cart', cart), [cart]);
   useEffect(() => saveStored('wishlist', wishlistIds), [wishlistIds]);
 
-  const showToast = (message, tone = 'success') => {
+  const showToast = useCallback((message, tone = 'success') => {
     setToast({ id: Date.now(), message, tone });
     window.clearTimeout(window.__bloomcraftToastTimer);
     window.__bloomcraftToastTimer = window.setTimeout(() => {
       setToast(null);
-    }, 3200);
-  };
+    }, 3400);
+  }, []);
+
+  const refreshCatalog = useCallback(async () => {
+    try {
+      const [liveCats, liveProds, liveReviews] = await Promise.all([
+        apiClient.getCategories(),
+        apiClient.getProducts({ limit: 200 }),
+        apiClient.getReviews(24),
+      ]);
+      setCategories(liveCats);
+      setProducts(liveProds);
+      setReviews(liveReviews);
+      setApiConnected(true);
+    } catch {
+      setApiConnected(false);
+    } finally {
+      setIsCatalogLoading(false);
+    }
+  }, []);
+
+  const hydrateUserSession = useCallback(async () => {
+    const token = getAuthToken();
+    if (!token) return;
+    try {
+      const me = await apiClient.getMe();
+      setCurrentUser(me);
+      if (me.role === 'admin') {
+        const [allOrders, allCustomers] = await Promise.all([
+          apiClient.adminListOrders(),
+          apiClient.adminListCustomers(),
+        ]);
+        setOrders(allOrders);
+        setCustomers(allCustomers);
+      } else {
+        const myOrders = await apiClient.getMyOrders();
+        setOrders(myOrders);
+      }
+    } catch {
+      setAuthToken('');
+      setCurrentUser(null);
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshCatalog();
+    hydrateUserSession();
+  }, [refreshCatalog, hydrateUserSession]);
 
   const addToCart = (product, options = {}) => {
     if (product.stock <= 0) {
@@ -149,268 +188,167 @@ export function StoreProvider({ children }) {
     });
   };
 
-  const login = ({ email, roleOverride }) => {
-    const cleanEmail = email.trim().toLowerCase();
-    const isAdmin = roleOverride === 'admin' || cleanEmail === 'admin@aakaar.studio';
-    if (isAdmin) {
-      const adminUser = {
-        id: 'admin-1',
-        name: 'Sidhi (Atelier Admin)',
-        email: 'admin@aakaar.studio',
-        role: 'admin',
-        city: 'Bengaluru',
-        address: '18 Linden Courtyard, Artisan Quarter',
-      };
-      setCurrentUser(adminUser);
-      showToast('Signed in as Aakaar Admin');
-      return adminUser;
-    }
+  const login = async ({ email, password, roleOverride }) => {
+    const targetEmail =
+      roleOverride === 'admin'
+        ? 'admin@aakaar.studio'
+        : roleOverride === 'customer'
+          ? 'ananya.sharma@example.com'
+          : email.trim().toLowerCase();
+    const targetPassword =
+      roleOverride === 'admin'
+        ? 'AakaarAdmin@2026'
+        : roleOverride === 'customer'
+          ? 'Customer@123'
+          : password;
 
-    const existing = customers.find((c) => c.email.toLowerCase() === cleanEmail);
-    const userSession = existing || {
-      id: `cust-${Date.now()}`,
-      name: cleanEmail.split('@')[0].replace(/[._]/g, ' '),
-      email: cleanEmail,
-      role: 'customer',
-      city: 'Bengaluru',
-      address: 'Address not set yet',
-    };
-    setCurrentUser(userSession);
-    showToast(`Welcome back, ${userSession.name}`);
-    return userSession;
+    const data = await apiClient.login({ email: targetEmail, password: targetPassword });
+    setAuthToken(data.access_token);
+    setCurrentUser(data.user);
+
+    if (data.user.role === 'admin') {
+      const [allOrders, allCustomers] = await Promise.all([
+        apiClient.adminListOrders(),
+        apiClient.adminListCustomers(),
+      ]);
+      setOrders(allOrders);
+      setCustomers(allCustomers);
+      showToast('Signed in as Aakaar Admin (PostgreSQL)');
+    } else {
+      const myOrders = await apiClient.getMyOrders();
+      setOrders(myOrders);
+      showToast(`Welcome back, ${data.user.name}`);
+    }
+    return data.user;
   };
 
-  const signup = ({ name, email }) => {
-    const cleanEmail = email.trim().toLowerCase();
-    const newCustomer = {
-      id: `cust-${Date.now()}`,
+  const signup = async ({ name, email, password, city = 'Bengaluru' }) => {
+    const data = await apiClient.register({
       name: name.trim(),
-      email: cleanEmail,
-      role: 'customer',
-      city: 'Not specified',
-      address: 'Add your default shipping address in Profile',
-      ordersCount: 0,
-      totalSpent: 0,
-      joinedAt: new Date().toISOString().slice(0, 10),
-    };
-    setCustomers((prev) => [newCustomer, ...prev]);
-    setCurrentUser(newCustomer);
-    showToast(`Account created for ${newCustomer.name}`);
-    return newCustomer;
+      email: email.trim().toLowerCase(),
+      password,
+      city,
+    });
+    setAuthToken(data.access_token);
+    setCurrentUser(data.user);
+    setOrders([]);
+    showToast(`Account created for ${data.user.name}`);
+    return data.user;
   };
 
   const logout = () => {
+    setAuthToken('');
     setCurrentUser(null);
+    setOrders(SEED_ORDERS);
     showToast('Signed out cleanly', 'neutral');
   };
 
-  const updateProfile = (updates) => {
-    if (!currentUser) return;
-    const updated = { ...currentUser, ...updates };
+  const updateProfile = async (updates) => {
+    if (!currentUser) return null;
+    const updated = await apiClient.updateMe(updates);
     setCurrentUser(updated);
-    setCustomers((prev) =>
-      prev.map((c) => (c.email === currentUser.email ? { ...c, ...updates } : c))
-    );
-    showToast('Profile details updated');
+    showToast('Profile saved to database');
+    return updated;
   };
 
-  const placeOrder = (shippingDetails) => {
-    const subtotal = cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
-    const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
-    const total = subtotal + shipping;
-    const orderId = `BC-2026-${Math.floor(1100 + Math.random() * 8800)}`;
-    const trackingCode = `TRK-${Math.floor(1000 + Math.random() * 8999)}-BLC`;
-
-    const newOrder = {
-      id: orderId,
-      customerName: shippingDetails.fullName,
-      customerEmail: shippingDetails.email,
-      shippingAddress: `${shippingDetails.address}, ${shippingDetails.city} ${shippingDetails.postalCode}`,
+  const placeOrder = async (shippingDetails) => {
+    const created = await apiClient.createOrder({
+      fullName: shippingDetails.fullName.trim(),
+      email: shippingDetails.email.trim().toLowerCase(),
+      address: shippingDetails.address.trim(),
+      city: shippingDetails.city.trim(),
+      postalCode: shippingDetails.postalCode.trim(),
       giftNote: shippingDetails.giftNote || '',
-      date: new Date().toLocaleDateString('en-US', {
-        month: 'short',
-        day: '2-digit',
-        year: 'numeric',
-      }),
-      status: ORDER_STATUS_FLOW[0],
-      stepIndex: 0,
-      total,
-      estimatedDelivery: '7–9 business days',
-      carrier: 'Aakaar Priority Studio Courier',
-      trackingCode,
+      paymentMethod: shippingDetails.paymentMethod || 'upi',
       items: cart.map((item) => ({
         productId: item.productId,
-        name: item.name,
-        variant: item.variantLabel,
+        variantLabel: item.variantLabel,
         quantity: item.quantity,
-        price: item.unitPrice,
-        image: item.image,
       })),
-    };
-
-    setOrders((prev) => [newOrder, ...prev]);
-
-    setProducts((prev) =>
-      prev.map((prod) => {
-        const boughtQty = cart
-          .filter((c) => c.productId === prod.id)
-          .reduce((sum, c) => sum + c.quantity, 0);
-        if (!boughtQty) return prod;
-        return { ...prod, stock: Math.max(0, prod.stock - boughtQty) };
-      })
-    );
-
-    setCustomers((prev) => {
-      const idx = prev.findIndex(
-        (c) => c.email.toLowerCase() === shippingDetails.email.trim().toLowerCase()
-      );
-      if (idx > -1) {
-        const copy = [...prev];
-        copy[idx] = {
-          ...copy[idx],
-          ordersCount: copy[idx].ordersCount + 1,
-          totalSpent: copy[idx].totalSpent + total,
-        };
-        return copy;
-      }
-      return [
-        {
-          id: `cust-${Date.now()}`,
-          name: shippingDetails.fullName,
-          email: shippingDetails.email,
-          role: 'customer',
-          city: shippingDetails.city,
-          address: `${shippingDetails.address}, ${shippingDetails.city} ${shippingDetails.postalCode}`,
-          ordersCount: 1,
-          totalSpent: total,
-          joinedAt: new Date().toISOString().slice(0, 10),
-        },
-        ...prev,
-      ];
     });
 
+    setOrders((prev) => [created, ...prev]);
     setCart([]);
-    showToast(`Order ${orderId} placed!`);
-    return newOrder;
-  };
-
-  const addProductReview = (productId, { author, location, rating, quote }) => {
-    const newReview = {
-      id: `rev-${Date.now()}`,
-      productId,
-      author: author.trim(),
-      location: location.trim() || 'Verified Buyer',
-      rating: Number(rating),
-      quote: quote.trim(),
-      product: products.find((p) => p.id === productId)?.name || '',
-    };
-    setReviews((prev) => [newReview, ...prev]);
-    setProducts((prev) =>
-      prev.map((prod) => {
-        if (prod.id !== productId) return prod;
-        const nextCount = prod.reviewCount + 1;
-        const nextAvg = ((prod.rating * prod.reviewCount + Number(rating)) / nextCount).toFixed(1);
-        return { ...prod, reviewCount: nextCount, rating: Number(nextAvg) };
-      })
-    );
-    showToast('Thank you for sharing your review!');
-  };
-
-  // --- Admin Operations (UI-guarded in Phase 2, API-enforced in Phase 3+) ---
-  const addProduct = (productInput) => {
-    const cat = categories.find((c) => c.slug === productInput.category);
-    const slug = productInput.name
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/(^-|-$)/g, '');
-    const created = {
-      id: `bc-${Date.now().toString().slice(-4)}`,
-      slug: `${slug}-${Date.now().toString().slice(-3)}`,
-      name: productInput.name.trim(),
-      category: productInput.category,
-      categoryLabel: cat?.name || 'Curated Blooms',
-      price: Number(productInput.price),
-      compareAtPrice: productInput.compareAtPrice ? Number(productInput.compareAtPrice) : null,
-      rating: 5.0,
-      reviewCount: 0,
-      isFeatured: Boolean(productInput.isFeatured),
-      isBestSeller: false,
-      badge: productInput.badge || 'New Studio Drop',
-      stock: Number(productInput.stock),
-      craftTime: productInput.craftTime || '3 hours per arrangement',
-      dimensions: productInput.dimensions || 'Height 30 cm · Width 22 cm',
-      shortDescription: productInput.shortDescription.trim(),
-      description: productInput.description?.trim() || productInput.shortDescription.trim(),
-      image: productInput.image || '/images/plush-kitty-lily-pink.jpg',
-      gallery: [productInput.image || '/images/plush-kitty-lily-pink.jpg'],
-      variants: [{ id: 'v1', label: 'Standard Arrangement', priceDelta: 0 }],
-      colors: ['Blush & Ivory', 'Soft Sage'],
-      careNotes: ['Dust gently with a soft dry brush; keep away from water.'],
-    };
-    setProducts((prev) => [created, ...prev]);
-    showToast(`Added "${created.name}" to catalog`);
+    await refreshCatalog();
+    showToast(`Order ${created.id} confirmed & saved!`);
     return created;
   };
 
-  const updateProduct = (productId, updates) => {
-    setProducts((prev) =>
-      prev.map((p) => (p.id === productId ? { ...p, ...updates } : p))
-    );
-    showToast('Product updated');
+  const lookupOrder = async (reference) => {
+    return apiClient.trackOrder(reference);
   };
 
-  const deleteProduct = (productId) => {
-    setProducts((prev) => prev.filter((p) => p.id !== productId));
-    showToast('Product removed from catalog', 'neutral');
+  const addProductReview = async (productId, { author, location, rating, quote }) => {
+    const created = await apiClient.addReview(productId, {
+      author: author.trim(),
+      location: location.trim() || 'India',
+      rating: Number(rating),
+      quote: quote.trim(),
+    });
+    setReviews((prev) => [created, ...prev]);
+    await refreshCatalog();
+    showToast('Thank you! Your review is now live.');
+    return created;
   };
 
-  const addCategory = ({ name, tagline, description }) => {
-    const slug = name
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/(^-|-$)/g, '');
-    const created = {
-      id: slug,
-      slug,
+  const addProduct = async (productInput) => {
+    const created = await apiClient.adminCreateProduct({
+      name: productInput.name.trim(),
+      category: productInput.category,
+      price: Number(productInput.price),
+      compareAtPrice: productInput.compareAtPrice ? Number(productInput.compareAtPrice) : null,
+      stock: Number(productInput.stock),
+      shortDescription: productInput.shortDescription.trim(),
+      description: productInput.description?.trim() || productInput.shortDescription.trim(),
+      image: productInput.image || '/images/plush-kitty-lily-pink.jpg',
+      badge: productInput.badge || 'New Studio Drop',
+      isFeatured: Boolean(productInput.isFeatured),
+    });
+    await refreshCatalog();
+    showToast(`Added "${created.name}" to PostgreSQL catalog`);
+    return created;
+  };
+
+  const updateProduct = async (productId, updates) => {
+    const updated = await apiClient.adminUpdateProduct(productId, updates);
+    setProducts((prev) => prev.map((p) => (p.id === productId ? updated : p)));
+    showToast(`Updated "${updated.name}"`);
+    return updated;
+  };
+
+  const deleteProduct = async (productId) => {
+    await apiClient.adminDeleteProduct(productId);
+    await refreshCatalog();
+    showToast('Product deleted from catalog', 'neutral');
+  };
+
+  const addCategory = async ({ name, tagline, description }) => {
+    const created = await apiClient.adminCreateCategory({
       name: name.trim(),
       tagline: tagline.trim(),
-      description: description.trim() || tagline.trim(),
+      description: description?.trim() || tagline.trim(),
       image: '/images/pink-lotus-led-lamp.jpg',
-      itemCount: 0,
-    };
-    setCategories((prev) => [...prev, created]);
-    showToast(`Category "${created.name}" added`);
+    });
+    await refreshCatalog();
+    showToast(`Category "${created.name}" created`);
+    return created;
   };
 
-  const updateOrderStatus = (orderId, nextStatus) => {
-    const nextStepIndex = Math.max(0, ORDER_STATUS_FLOW.indexOf(nextStatus));
-    setOrders((prev) =>
-      prev.map((order) =>
-        order.id === orderId
-          ? {
-              ...order,
-              status: nextStatus,
-              stepIndex: nextStepIndex,
-              estimatedDelivery:
-                nextStatus === 'Delivered' ? 'Delivered' : order.estimatedDelivery,
-            }
-          : order
-      )
-    );
+  const updateOrderStatus = async (orderId, nextStatus) => {
+    const updated = await apiClient.adminUpdateOrderStatus(orderId, nextStatus);
+    setOrders((prev) => prev.map((o) => (o.id === orderId ? updated : o)));
     showToast(`Order ${orderId} updated to "${nextStatus}"`);
+    return updated;
   };
 
   const resetDemoData = () => {
     clearAllStored();
-    setProducts(SEED_PRODUCTS);
-    setCategories(SEED_CATEGORIES);
-    setOrders(SEED_ORDERS);
-    setCustomers(SEED_CUSTOMERS);
-    setReviews(SEED_REVIEWS.map((r) => ({ ...r, productId: 'bc-001' })));
-    setCurrentUser(DEFAULT_USER);
+    setAuthToken('');
+    setCurrentUser(null);
     setCart(DEFAULT_CART);
     setWishlistIds(['bc-002', 'bc-004']);
-    showToast('Demo store data reset to defaults', 'neutral');
+    refreshCatalog();
+    showToast('Local session cleared & catalog refreshed from server', 'neutral');
   };
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -428,6 +366,8 @@ export function StoreProvider({ children }) {
         customers,
         reviews,
         currentUser,
+        isCatalogLoading,
+        apiConnected,
         cart,
         cartCount,
         cartSubtotal,
@@ -446,12 +386,14 @@ export function StoreProvider({ children }) {
         logout,
         updateProfile,
         placeOrder,
+        lookupOrder,
         addProductReview,
         addProduct,
         updateProduct,
         deleteProduct,
         addCategory,
         updateOrderStatus,
+        refreshCatalog,
         resetDemoData,
         toast,
         showToast,

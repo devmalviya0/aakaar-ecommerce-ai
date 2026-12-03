@@ -23,6 +23,7 @@ class OrderCreate(BaseModel):
     city: str = Field(..., min_length=2, max_length=80)
     postalCode: str = Field(..., min_length=4, max_length=12)
     giftNote: str = Field(default="", max_length=400)
+    paymentMethod: Literal["upi", "card_gateway", "cod"] = "upi"
     items: list[OrderItemInput] = Field(..., min_length=1)
 
 

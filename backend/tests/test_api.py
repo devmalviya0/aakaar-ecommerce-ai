@@ -88,6 +88,18 @@ def test_product_detail_and_review_persistence():
     updated = client.get("/api/products/blush-lily-plush-kitty-bouquet").json()
     assert updated["reviewCount"] == product["reviewCount"] + 1
 
+    recent_reviews = client.get("/api/reviews")
+    assert recent_reviews.status_code == 200
+    assert len(recent_reviews.json()) >= 1
+
+
+def test_payment_config_endpoint():
+    res = client.get("/api/orders/payment-config")
+    assert res.status_code == 200
+    body = res.json()
+    assert body["mode"] in ("safe_demo", "hosted_gateway")
+    assert len(body["supportedMethods"]) == 3
+
 
 def test_register_login_and_admin_guard():
     reg = client.post(

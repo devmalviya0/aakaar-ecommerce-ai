@@ -36,6 +36,7 @@ export default function ProductDetailsPage() {
     quote: '',
   });
   const [reviewError, setReviewError] = useState('');
+  const [submittingReview, setSubmittingReview] = useState(false);
 
   useEffect(() => {
     setActiveImage(product.gallery[0]);
@@ -57,20 +58,27 @@ export default function ProductDetailsPage() {
   );
   const displayedReviews = productReviews.length > 0 ? productReviews : reviews.slice(0, 3);
 
-  const handleReviewSubmit = (e) => {
+  const handleReviewSubmit = async (e) => {
     e.preventDefault();
-    if (!reviewForm.author.trim() || !reviewForm.quote.trim()) {
-      setReviewError('Please enter your name and a brief review.');
+    if (!reviewForm.author.trim() || reviewForm.quote.trim().length < 5) {
+      setReviewError('Please enter your name and at least 5 characters for your review.');
       return;
     }
     setReviewError('');
-    addProductReview(product.id, reviewForm);
-    setReviewForm({
-      author: currentUser?.name || '',
-      location: currentUser?.city || '',
-      rating: 5,
-      quote: '',
-    });
+    setSubmittingReview(true);
+    try {
+      await addProductReview(product.id, reviewForm);
+      setReviewForm({
+        author: currentUser?.name || '',
+        location: currentUser?.city || '',
+        rating: 5,
+        quote: '',
+      });
+    } catch (err) {
+      setReviewError(err.message || 'Unable to publish review right now.');
+    } finally {
+      setSubmittingReview(false);
+    }
   };
 
   return (
@@ -370,8 +378,8 @@ export default function ProductDetailsPage() {
                   className="editorial-input"
                 />
               </div>
-              <button type="submit" className="btn-primary w-full py-2.5 text-xs">
-                Publish Review
+              <button type="submit" disabled={submittingReview} className="btn-primary w-full py-2.5 text-xs">
+                {submittingReview ? 'Publishing...' : 'Publish Review'}
               </button>
             </form>
           </div>

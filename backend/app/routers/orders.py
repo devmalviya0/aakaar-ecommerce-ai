@@ -3,6 +3,7 @@ import random
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session, selectinload
 
+from app.core.config import settings
 from app.core.security import get_current_user
 from app.db.session import get_db
 from app.models.catalog import Product
@@ -16,6 +17,27 @@ from app.services.store import (
 )
 
 router = APIRouter(prefix="/api/orders", tags=["Orders & Tracking"])
+
+
+@router.get("/payment-config")
+def get_payment_config():
+    """
+    Expose non-secret payment gateway readiness to checkout UI.
+    Raw card details are never collected or stored by Aakaar.
+    """
+    has_razorpay = bool(settings.razorpay_key_id.strip())
+    has_stripe = bool(settings.stripe_publishable_key.strip())
+    configured = has_razorpay or has_stripe
+    return {
+        "configured": configured,
+        "mode": "hosted_gateway" if configured else "safe_demo",
+        "provider": "razorpay" if has_razorpay else ("stripe" if has_stripe else settings.payment_provider),
+        "supportedMethods": [
+            {"id": "upi", "label": "UPI / QR Payment (Hosted Gateway)"},
+            {"id": "card_gateway", "label": "Card via Hosted Checkout (Tokenized)"},
+            {"id": "cod", "label": "Cash on Delivery (Studio Verified)"},
+        ],
+    }
 
 
 @router.post("", response_model=OrderOut, status_code=status.HTTP_201_CREATED)

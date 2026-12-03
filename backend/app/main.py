@@ -29,7 +29,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     title=settings.app_name,
-    version="0.4.0",
+    version="0.5.0",
     description=(
         "REST API backend for Aakaar (by Sidhi) — Handmade Pipe Cleaner Flowers, "
         "LED Floral Lamps, and Botanical Decor backed by PostgreSQL + SQLAlchemy."
@@ -62,7 +62,7 @@ def health_check(db: Session = Depends(get_db)):
         "status": "ok",
         "service": settings.app_name,
         "environment": settings.app_env,
-        "phase": "Phase 4 — PostgreSQL + SQLAlchemy Integration",
+        "phase": "Phase 5 — Full-Stack E-Commerce Integration",
         "database": db_status,
     }
 

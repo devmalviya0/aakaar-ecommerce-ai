@@ -1,8 +1,9 @@
-import { useState } from 'react';
-import { CheckCircle2, Loader2, Lock, ShieldCheck } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { CheckCircle2, CreditCard, Loader2, Lock, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SectionHeader from '../components/common/SectionHeader';
 import { useStore } from '../context/StoreContext';
+import { apiClient } from '../services/apiClient';
 import { formatINR } from '../utils/currency';
 import { validateCheckoutForm } from '../utils/validators';
 
@@ -11,16 +12,39 @@ export default function CheckoutPage() {
   const [placedOrder, setPlacedOrder] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState({});
+  const [serverError, setServerError] = useState('');
+  const [paymentConfig, setPaymentConfig] = useState({
+    configured: false,
+    mode: 'safe_demo',
+    provider: 'razorpay',
+    supportedMethods: [
+      { id: 'upi', label: 'UPI / QR Payment (Hosted Gateway)' },
+      { id: 'card_gateway', label: 'Card via Hosted Checkout (Tokenized)' },
+      { id: 'cod', label: 'Cash on Delivery (Studio Verified)' },
+    ],
+  });
+
   const [form, setForm] = useState({
     fullName: currentUser?.name || '',
     email: currentUser?.email || '',
-    address: currentUser?.address && !currentUser.address.includes('Add your') ? currentUser.address : '',
+    address:
+      currentUser?.address && !currentUser.address.includes('Add your')
+        ? currentUser.address
+        : '',
     city: currentUser?.city && currentUser.city !== 'Not specified' ? currentUser.city : '',
     postalCode: '',
     giftNote: '',
+    paymentMethod: 'upi',
   });
 
-  const handleCheckout = (e) => {
+  useEffect(() => {
+    apiClient
+      .getPaymentConfig()
+      .then((cfg) => setPaymentConfig(cfg))
+      .catch(() => {});
+  }, []);
+
+  const handleCheckout = async (e) => {
     e.preventDefault();
     const validationErrors = validateCheckoutForm(form);
     if (Object.keys(validationErrors).length > 0) {
@@ -28,13 +52,17 @@ export default function CheckoutPage() {
       return;
     }
     setErrors({});
+    setServerError('');
     setSubmitting(true);
 
-    window.setTimeout(() => {
-      const created = placeOrder(form);
+    try {
+      const created = await placeOrder(form);
       setPlacedOrder(created);
+    } catch (err) {
+      setServerError(err.message || 'Unable to place order right now.');
+    } finally {
       setSubmitting(false);
-    }, 550);
+    }
   };
 
   if (placedOrder) {
@@ -51,7 +79,7 @@ export default function CheckoutPage() {
           <p className="mt-3 text-sm text-charcoal-muted">
             Order <strong className="text-charcoal">{placedOrder.id}</strong> (Tracking{' '}
             <strong className="text-charcoal">{placedOrder.trackingCode}</strong>) has been saved to
-            your order history and inventory has been updated.
+            PostgreSQL and studio inventory has been updated.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to={`/track-order?id=${placedOrder.id}`} className="btn-primary text-xs">
@@ -71,9 +99,18 @@ export default function CheckoutPage() {
       <SectionHeader
         eyebrow="Secure Checkout"
         title="Delivery & Gift Details"
-        subtitle="Card details are never stored directly by Aakaar—payment processing connects via a tokenized gateway in Phase 5."
+        subtitle="Card details are never stored directly by Aakaar—payment integrates via hosted gateway tokenization when configured."
         align="left"
       />
+
+      {serverError && (
+        <div
+          role="alert"
+          className="mb-6 rounded-2xl border border-blush bg-blush-light/60 px-5 py-3 text-sm text-charcoal"
+        >
+          {serverError}
+        </div>
+      )}
 
       <div className="grid gap-10 lg:grid-cols-12">
         <form onSubmit={handleCheckout} noValidate className="space-y-6 lg:col-span-7">
@@ -109,7 +146,7 @@ export default function CheckoutPage() {
                 type="text"
                 value={form.address}
                 onChange={(e) => setForm({ ...form, address: e.target.value })}
-                placeholder="42 Rosewood Avenue, Apt 3B"
+                placeholder="42 Rosewood Avenue, Indiranagar"
                 className="editorial-input"
               />
               {errors.address && <p className="mt-1 text-xs text-blush-dark">{errors.address}</p>}
@@ -132,7 +169,7 @@ export default function CheckoutPage() {
                   type="text"
                   value={form.postalCode}
                   onChange={(e) => setForm({ ...form, postalCode: e.target.value })}
-                  placeholder="560001"
+                  placeholder="560038"
                   className="editorial-input"
                 />
                 {errors.postalCode && (
@@ -154,17 +191,41 @@ export default function CheckoutPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-ivory-border bg-ivory-dark/70 p-7 space-y-3">
-            <div className="flex items-center gap-2 text-forest">
-              <Lock className="h-4 w-4" />
-              <h2 className="font-serif text-2xl font-medium text-charcoal">2. Payment Integration</h2>
+          <div className="rounded-3xl border border-ivory-border bg-ivory-dark/70 p-7 space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-forest">
+                <Lock className="h-4 w-4" />
+                <h2 className="font-serif text-2xl font-medium text-charcoal">2. Payment Method</h2>
+              </div>
+              <span className="rounded-full border border-sage/40 bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-forest">
+                {paymentConfig.configured ? `${paymentConfig.provider} Ready` : 'Safe Studio Mode'}
+              </span>
             </div>
+
+            <div className="grid gap-2.5 sm:grid-cols-3">
+              {paymentConfig.supportedMethods.map((method) => {
+                const selected = form.paymentMethod === method.id;
+                return (
+                  <button
+                    key={method.id}
+                    type="button"
+                    onClick={() => setForm({ ...form, paymentMethod: method.id })}
+                    className={`flex items-center gap-2 rounded-2xl border p-3.5 text-left text-xs font-medium transition ${
+                      selected
+                        ? 'border-forest bg-forest text-ivory'
+                        : 'border-ivory-border bg-white/80 text-charcoal hover:border-forest'
+                    }`}
+                  >
+                    <CreditCard className="h-4 w-4 shrink-0" />
+                    <span>{method.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
             <p className="text-xs leading-relaxed text-charcoal-muted">
-              For security and PCI compliance, Aakaar never collects or stores raw card numbers in our database. In Phase 5, this step embeds a hosted Stripe/Razorpay payment element.
+              For security and PCI compliance, Aakaar never collects or stores raw card numbers. Server calculates your final ₹ total and deducts inventory atomically in PostgreSQL.
             </p>
-            <div className="rounded-2xl border border-sage/40 bg-white/75 px-4 py-3 text-xs font-medium text-forest">
-              Phase 2 Mode: Submitting creates a persistent order in My Orders & Admin Dashboard without charging any card.
-            </div>
           </div>
 
           <button
