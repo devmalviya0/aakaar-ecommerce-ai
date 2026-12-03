@@ -1,0 +1,1 @@
+"""Aakaar FastAPI backend package."""

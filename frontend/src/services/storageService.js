@@ -1,5 +1,6 @@
 const STORAGE_PREFIX = 'aakaar_v2_';
 
+
 /**
  * Lightweight localStorage abstraction for Phase 2 frontend persistence.
  * In Phase 3-5, calls here will be swapped for FastAPI REST endpoints.

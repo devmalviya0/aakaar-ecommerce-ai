@@ -12,17 +12,25 @@ Aakaar (by Sidhi) is an editorial, full-stack e-commerce and business intelligen
 
 ## Architecture & Development Roadmap
 1. **Phase 1 (Done)**: UI/UX prototype, design system, and customer-facing React + Tailwind frontend prototype
-2. **Phase 2 (Current)**: Full frontend interactivity, client `localStorage` persistence, form validation, customer review publishing, and role-protected Admin Dashboard
-3. **Phase 3**: Python FastAPI backend & REST APIs
+2. **Phase 2 (Done)**: Full frontend interactivity, Aakaar (by Sidhi) branding, INR (`₹`) pricing, 46 real products, form validation, and role-protected Admin Dashboard
+3. **Phase 3 (Current)**: Python FastAPI backend, REST APIs, Pydantic validation, JWT authentication, and automated pytest suite
 4. **Phase 4**: PostgreSQL database integration & schema migrations
 5. **Phase 5**: Complete e-commerce checkout, auth, inventory, and order workflows
 6. **Phase 6**: Data collection & sales analytics pipeline (Pandas, NumPy, Matplotlib/Plotly)
 7. **Phase 7**: Machine Learning modules (K-Means customer segmentation, demand forecasting, recommendations, inventory intelligence)
 8. **Phase 8**: Automated testing, optimization, and deployment
 
-## Running the Phase 1 Frontend Prototype
+## Running Locally
+### Frontend (`http://localhost:5173`)
 ```bash
 cd frontend
 npm install
 npm run dev
+```
+
+### Backend (`http://localhost:8000/docs`)
+```bash
+cd backend
+.venv\Scripts\activate
+uvicorn app.main:app --reload --port 8000
 ```

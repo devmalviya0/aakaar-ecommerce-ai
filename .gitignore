@@ -13,6 +13,9 @@ __pycache__/
 *.py[cod]
 *$py.class
 .venv/
+backend/.venv/
+.pytest_cache/
+backend/.pytest_cache/
 venv/
 env/
 

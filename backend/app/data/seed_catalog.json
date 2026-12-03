@@ -1,0 +1,2180 @@
+{
+  "categories": [
+    {
+      "id": "floral-bouquets",
+      "name": "Floral Bouquets",
+      "slug": "floral-bouquets",
+      "tagline": "Signature velvet lilies, tulips, lavender & custom memory wraps",
+      "description": "Hand-wrapped bouquets in crimson, lavender, monochrome noir, sunset amber, birthday & chocolate gift wraps.",
+      "image": "/images/blush-fairy-tulip-lily-bouquet.jpg",
+      "itemCount": 13
+    },
+    {
+      "id": "plush-bouquets",
+      "name": "Plush Bouquets",
+      "slug": "plush-bouquets",
+      "tagline": "Character plushies nestled in sculpted chenille lilies",
+      "description": "Showstopping gift bouquets pairing beloved plush characters with hand-twisted velvet lilies, tulips, and pearl-trimmed wrapping.",
+      "image": "/images/plush-kitty-lily-pink.jpg",
+      "itemCount": 4
+    },
+    {
+      "id": "led-floral-lamps",
+      "name": "LED Floral Lamps",
+      "slug": "led-floral-lamps",
+      "tagline": "Glowing velvet blooms for warm evening corners",
+      "description": "Sculptural pipe cleaner lotus, lily, and sunflower night lamps woven with warm fairy lights for soft bedside ambiance.",
+      "image": "/images/pink-lotus-led-lamp.jpg",
+      "itemCount": 3
+    },
+    {
+      "id": "framed-decor",
+      "name": "Home & Wall Decor",
+      "slug": "framed-decor",
+      "tagline": "Wreaths, 3D canvases, shadowboxes, vanity trays & mirrors",
+      "description": "Display-ready deep shadowboxes, floral wall wreaths, 3D canvases, velvet petal jewelry dishes, lotus centerpieces, and sunflower mirrors.",
+      "image": "/images/pink-lily-canvas-art.jpg",
+      "itemCount": 11
+    },
+    {
+      "id": "desk-pots-magnets",
+      "name": "Vases, Pots & Desk Decor",
+      "slug": "desk-pots-magnets",
+      "tagline": "Ceramic vase blooms, mini pots, fridge magnets & critters",
+      "description": "Tabletop ceramic vase arrangements, textured mini chenille pots, fridge magnets, and playful desk companions.",
+      "image": "/images/pastel-lily-tulip-vase.jpg",
+      "itemCount": 8
+    },
+    {
+      "id": "bookmarks-gifts",
+      "name": "Bookmarks, Cards & Tech",
+      "slug": "bookmarks-gifts",
+      "tagline": "Floral bookmarks, single stems, keepsake cards & cable vines",
+      "description": "Slender hand-twisted bookmarks, pleated single stems, ribboned tulip gift cards, illuminated boxes, and cherry-blossom cable wraps.",
+      "image": "/images/tulip-gift-boxes.jpg",
+      "itemCount": 7
+    }
+  ],
+  "products": [
+    {
+      "id": "bc-001",
+      "slug": "blush-lily-plush-kitty-bouquet",
+      "name": "Blush Lily & Plush Kitty Bouquet",
+      "category": "plush-bouquets",
+      "categoryLabel": "Plush Bouquets",
+      "price": 1749,
+      "compareAtPrice": 1999,
+      "rating": 5,
+      "reviewCount": 42,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "badge": "Best Seller",
+      "stock": 10,
+      "craftTime": "5.5 hours per bouquet",
+      "dimensions": "Height 45 cm · Width 36 cm",
+      "shortDescription": "Hand-sculpted blush pink chenille lilies, dusty roses, and a crochet kitty plush in layered blush wrap.",
+      "description": "A signature showpiece crafted for milestone birthdays and unforgettable surprises. Three oversized blush-and-ivory velvet lilies frame a cozy crochet kitty plush alongside layered pink roses and cherry blossoms, finished in pleated pastel wrapping and sheer organza ribbon.",
+      "image": "/images/plush-kitty-lily-pink.jpg",
+      "gallery": [
+        "/images/plush-kitty-lily-pink.jpg",
+        "/images/peach-pearl-kitty-bouquet.jpg",
+        "/images/tulip-gift-boxes.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Standard Plush + 3 Lilies",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Grand Edition + Fairy Lights",
+          "priceDelta": 350
+        }
+      ],
+      "colors": [
+        "Blush Pink",
+        "Peach Pearl"
+      ],
+      "careNotes": [
+        "Keep away from direct dampness or open flames.",
+        "Lightly dust petals once a month with a soft makeup brush or cool hairdryer setting.",
+        "Plush centerpiece is securely anchored yet gentle to touch."
+      ]
+    },
+    {
+      "id": "bc-002",
+      "slug": "sacred-pink-lotus-led-lamp",
+      "name": "Sacred Pink Lotus LED Lamp",
+      "category": "led-floral-lamps",
+      "categoryLabel": "LED Floral Lamps",
+      "price": 1449,
+      "compareAtPrice": 1699,
+      "rating": 4.9,
+      "reviewCount": 34,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "badge": "Studio Glow",
+      "stock": 9,
+      "craftTime": "4.5 hours per lamp",
+      "dimensions": "Height 32 cm · Base Ø 14 cm",
+      "shortDescription": "Sculpted pink chenille lotus bloom and bud with velvety green lily pads and warm coiled LEDs.",
+      "description": "Inspired by tranquil pond mornings, this freestanding lamp pairs a multi-layered pink lotus flower and closed bud with sculpted forest-green lotus leaves and a coiled chenille pedestal. Warm micro-LED fairy lights weave gracefully up the stem for a calming evening glow.",
+      "image": "/images/pink-lotus-led-lamp.jpg",
+      "gallery": [
+        "/images/pink-lotus-led-lamp.jpg",
+        "/images/black-lily-led-lamp.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Warm White LED (USB/Battery)",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Dual Lotus + Extra Bud",
+          "priceDelta": 400
+        }
+      ],
+      "colors": [
+        "Lotus Pink & Emerald",
+        "Blush & Sage"
+      ],
+      "careNotes": [
+        "Runs on replaceable AA/coin batteries tucked cleanly beneath the coiled base.",
+        "Dust leaves gently with a dry lint brush."
+      ]
+    },
+    {
+      "id": "bc-003",
+      "slug": "midnight-velvet-lily-led-lamp",
+      "name": "Midnight Velvet Lily LED Lamp",
+      "category": "led-floral-lamps",
+      "categoryLabel": "LED Floral Lamps",
+      "price": 1549,
+      "compareAtPrice": null,
+      "rating": 4.9,
+      "reviewCount": 28,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "badge": "Editorial Pick",
+      "stock": 6,
+      "craftTime": "5 hours per sculpture",
+      "dimensions": "Height 36 cm · Ring Base Ø 15 cm",
+      "shortDescription": "Dramatic monochrome black-and-ivory velvet lily lamp with glowing golden stamen lights.",
+      "description": "Designed as a sculptural bedside statement piece. Deep charcoal-black chenille petals contrast against crisp ivory leaves and a pearl-studded circular base, while delicate warm fairy-light stamens illuminate the bloom from within.",
+      "image": "/images/black-lily-led-lamp.jpg",
+      "gallery": [
+        "/images/black-lily-led-lamp.jpg",
+        "/images/pink-lotus-led-lamp.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Single Statement Lily Lamp",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Gift Boxed + Spare Battery Pack",
+          "priceDelta": 200
+        }
+      ],
+      "colors": [
+        "Obsidian & Ivory",
+        "Forest & Cream"
+      ],
+      "careNotes": [
+        "Low-heat micro LEDs remain cool to the touch around velvet chenille.",
+        "Reshape the curled tendrils anytime."
+      ]
+    },
+    {
+      "id": "bc-004",
+      "slug": "sky-blue-stitch-lily-bouquet",
+      "name": "Sky Blue Stitch & Lily Bouquet",
+      "category": "plush-bouquets",
+      "categoryLabel": "Plush Bouquets",
+      "price": 1849,
+      "compareAtPrice": 2149,
+      "rating": 5,
+      "reviewCount": 39,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "badge": "Fan Favorite",
+      "stock": 7,
+      "craftTime": "5.5 hours per bouquet",
+      "dimensions": "Height 46 cm · Width 38 cm",
+      "shortDescription": "Beloved blue plush character surrounded by cobalt lilies, sky-blue daisies, and satin ribbon wrap.",
+      "description": "Playful cobalt and powder-blue pipe cleaner blooms meet a cuddly plush centerpiece. Hand-shaped blue-trimmed lilies, cheerful daisies, and tiny hydrangea clusters are nestled in crisp sky-blue matte paper with a double satin bow.",
+      "image": "/images/stitch-blue-bouquet.jpg",
+      "gallery": [
+        "/images/stitch-blue-bouquet.jpg",
+        "/images/stitch-azure-lily-bouquet.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Classic Bouquet Wrap",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "With Fairy Lights + Gift Card",
+          "priceDelta": 300
+        }
+      ],
+      "colors": [
+        "Sky & Cobalt Blue",
+        "Periwinkle Mist"
+      ],
+      "careNotes": [
+        "Includes rigid outer shipping carton to keep wrap folds crisp.",
+        "Spot clean paper wrap gently with a dry cloth."
+      ]
+    },
+    {
+      "id": "bc-005",
+      "slug": "sunlit-meadow-shadowbox-frame",
+      "name": "Sunlit Meadow Shadowbox Frame",
+      "category": "framed-decor",
+      "categoryLabel": "Home & Wall Decor",
+      "price": 1299,
+      "compareAtPrice": null,
+      "rating": 4.9,
+      "reviewCount": 25,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "badge": "Ready to Hang",
+      "stock": 11,
+      "craftTime": "4 hours per frame",
+      "dimensions": "28 cm × 21 cm · Depth 4.5 cm",
+      "shortDescription": "White glass-front shadowbox filled with sunflowers, orange & butter tulips, daisies, and a butterfly.",
+      "description": "Preserved forever behind clear glass. Handcrafted golden sunflowers, orange and soft-yellow tulips, and tiny chamomile daisies fill a crisp white shadowbox finished with a delicate silver butterfly accent—ready to stand on a shelf or hang on a gallery wall.",
+      "image": "/images/sunflower-shadowbox.jpg",
+      "gallery": [
+        "/images/sunflower-shadowbox.jpg",
+        "/images/sunflower-wall-mirror.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "8×10 White Frame",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "8×10 Frame + Warm LED Border",
+          "priceDelta": 300
+        }
+      ],
+      "colors": [
+        "Sunflower & Citrus",
+        "Blush & Sage"
+      ],
+      "careNotes": [
+        "Glass front keeps dust completely off the chenille petals.",
+        "Includes both easel backstand and wall-mount hook."
+      ]
+    },
+    {
+      "id": "bc-006",
+      "slug": "mini-velvet-potted-desk-blooms",
+      "name": "Mini Velvet Potted Desk Blooms",
+      "category": "desk-pots-magnets",
+      "categoryLabel": "Vases, Pots & Desk Decor",
+      "price": 449,
+      "compareAtPrice": 549,
+      "rating": 4.8,
+      "reviewCount": 46,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "badge": "Desk Favorite",
+      "stock": 20,
+      "craftTime": "1.5 hours per pot",
+      "dimensions": "Height 14 cm · Pot Ø 6 cm",
+      "shortDescription": "Adorable miniature sunflowers, pastel daisies, and tulips rooted in ribbed beige chenille pots.",
+      "description": "Compact joy for keyboards, study nooks, and party favors. Each miniature flower is rooted into a hand-coiled ribbed tan chenille cup with sculpted green leaves—choose your favorite bloom or collect a trio.",
+      "image": "/images/mini-potted-blooms.jpg",
+      "gallery": [
+        "/images/mini-potted-blooms.jpg",
+        "/images/fridge-magnet-pots.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Single Mini Pot",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Curated Trio Set (Save)",
+          "priceDelta": 950
+        }
+      ],
+      "colors": [
+        "Sunny Sunflower",
+        "Pastel Lavender",
+        "Blush Tulip",
+        "Crimson Trio"
+      ],
+      "careNotes": [
+        "Weighted slightly at base so it sits steadily beside monitors.",
+        "Gentle dust brush cleaning only."
+      ]
+    },
+    {
+      "id": "bc-007",
+      "slug": "botanical-garden-bookmark-set",
+      "name": "Botanical Garden Bookmark Set",
+      "category": "bookmarks-gifts",
+      "categoryLabel": "Bookmarks, Cards & Tech",
+      "price": 499,
+      "compareAtPrice": 599,
+      "rating": 4.9,
+      "reviewCount": 31,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Bookworm Gift",
+      "stock": 24,
+      "craftTime": "1.5 hours per set",
+      "dimensions": "Length 24 cm · Flat stem profile",
+      "shortDescription": "Whimsical handmade chenille bookmarks featuring sunflower, daisy, lavender, strawberry, and toadstool.",
+      "description": "Turn every reading session into a tiny meadow. These slim, velvety pipe cleaner stems rest flat between book pages while the sculptural bloom peeks playfully out the top—complete with twin leaf tails at the bottom.",
+      "image": "/images/diy-flower-bookmarks.jpg",
+      "gallery": [
+        "/images/diy-flower-bookmarks.jpg",
+        "/images/sunflower-bookmark.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Set of 3 Assorted Blooms",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Full Collector Set of 6",
+          "priceDelta": 450
+        }
+      ],
+      "colors": [
+        "Garden Assortment",
+        "Floral Pastels"
+      ],
+      "careNotes": [
+        "Soft velvet stem never creases or tears thin paperback pages.",
+        "Bend leaf tail slightly to mark exact reading spots."
+      ]
+    },
+    {
+      "id": "bc-008",
+      "slug": "golden-sunflower-book-marker",
+      "name": "Golden Sunflower Book Marker",
+      "category": "bookmarks-gifts",
+      "categoryLabel": "Bookmarks, Cards & Tech",
+      "price": 249,
+      "compareAtPrice": null,
+      "rating": 4.8,
+      "reviewCount": 22,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Stocking Stuffer",
+      "stock": 30,
+      "craftTime": "45 mins per stem",
+      "dimensions": "Length 25 cm · Bloom Ø 6.5 cm",
+      "shortDescription": "Single golden-yellow velvet sunflower bookmark with heart-shaped green leaf tail.",
+      "description": "A thoughtful small gift for readers, teachers, and journal lovers. Crafted from bright marigold chenille petals around a chocolate-brown center with a slender emerald stem that hugs your page cleanly.",
+      "image": "/images/sunflower-bookmark.jpg",
+      "gallery": [
+        "/images/sunflower-bookmark.jpg",
+        "/images/diy-flower-bookmarks.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Single Sunflower Marker",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Pair of 2 Markers",
+          "priceDelta": 250
+        }
+      ],
+      "colors": [
+        "Marigold Yellow",
+        "Honey Amber"
+      ],
+      "careNotes": [
+        "Keep dry; reshape petals gently after travel."
+      ]
+    },
+    {
+      "id": "bc-009",
+      "slug": "velvet-potted-fridge-magnets",
+      "name": "Velvet Potted Fridge Magnets",
+      "category": "desk-pots-magnets",
+      "categoryLabel": "Vases, Pots & Desk Decor",
+      "price": 349,
+      "compareAtPrice": 449,
+      "rating": 4.9,
+      "reviewCount": 29,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Cute Accent",
+      "stock": 18,
+      "craftTime": "1 hour per magnet",
+      "dimensions": "Height 10 cm · Strong neodymium magnet",
+      "shortDescription": "Magnetic ribbed chenille mini flower pots with matching heart accents for fridges & lockers.",
+      "description": "Bring cozy color to kitchen refrigerators, magnetic study boards, and office filing cabinets. Each mini ribbed pot holds vibrant daisy or sunflower blooms and hides a strong embedded magnet that securely grips notes and polaroids.",
+      "image": "/images/fridge-magnet-pots.jpg",
+      "gallery": [
+        "/images/fridge-magnet-pots.jpg",
+        "/images/mini-potted-blooms.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Set of 2 Magnets",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Rainbow Set of 4 Magnets",
+          "priceDelta": 350
+        }
+      ],
+      "colors": [
+        "Pink & Sky Blue",
+        "Lilac & Sunflower",
+        "Crimson & Cream"
+      ],
+      "careNotes": [
+        "Avoid sliding heavily across painted surfaces; lift gently when moving."
+      ]
+    },
+    {
+      "id": "bc-010",
+      "slug": "custom-birthday-led-photo-frame",
+      "name": "Custom Birthday LED Photo Frame",
+      "category": "framed-decor",
+      "categoryLabel": "Home & Wall Decor",
+      "price": 1399,
+      "compareAtPrice": null,
+      "rating": 5,
+      "reviewCount": 19,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Personalized",
+      "stock": 8,
+      "craftTime": "4.5 hours per custom frame",
+      "dimensions": "30 cm × 22 cm · Oak Wood Frame",
+      "shortDescription": "Natural oak LED shadowbox customized with your photo collage, sunflowers, and white daisies.",
+      "description": "A heartfelt keepsake uniting your favorite memories with eternal chenille sunflowers and daisies inside a warm wooden shadowbox lined with twinkling fairy lights. Share your photos after checkout and our studio prints & mounts them seamlessly.",
+      "image": "/images/birthday-led-frame.jpg",
+      "gallery": [
+        "/images/birthday-led-frame.jpg",
+        "/images/sunflower-shadowbox.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "6-Photo Collage + LEDs",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Single Hero Photo + Custom Title",
+          "priceDelta": -100
+        }
+      ],
+      "colors": [
+        "Warm Oak & Sunflower",
+        "Natural Wood & Blush"
+      ],
+      "careNotes": [
+        "Includes concealed switch for warm LEDs.",
+        "We email a digital layout proof before sealing the frame."
+      ]
+    },
+    {
+      "id": "bc-011",
+      "slug": "single-tulip-keepsake-gift-box",
+      "name": "Single Tulip Keepsake Gift Box",
+      "category": "bookmarks-gifts",
+      "categoryLabel": "Bookmarks, Cards & Tech",
+      "price": 399,
+      "compareAtPrice": 499,
+      "rating": 4.9,
+      "reviewCount": 53,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "badge": "Event Favorite",
+      "stock": 28,
+      "craftTime": "1 hour per box",
+      "dimensions": "Box 28 cm × 9 cm × 6 cm",
+      "shortDescription": "Illuminated window box holding one velvety pink tulip, satin ribbon, fairy lights, and Thank You card.",
+      "description": "Effortlessly refined favors for bridesmaids, graduations, teacher appreciation, and client gifting. Each rigid kraft window box cradles a sculpted pink chenille tulip nestled in shredded paper with warm micro-lights and a satin-tied keepsake card.",
+      "image": "/images/tulip-gift-boxes.jpg",
+      "gallery": [
+        "/images/tulip-gift-boxes.jpg",
+        "/images/plush-kitty-lily-pink.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Single Gift Box + Fairy Light",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Set of 3 Gift Boxes (Save)",
+          "priceDelta": 850
+        }
+      ],
+      "colors": [
+        "Blush Tulip",
+        "Ivory & Sage"
+      ],
+      "careNotes": [
+        "Ready to hand directly as a gift—no extra wrapping required.",
+        "Bulk event orders available via Contact page."
+      ]
+    },
+    {
+      "id": "bc-012",
+      "slug": "golden-sunflower-bedside-led-lamp",
+      "name": "Golden Sunflower Bedside LED Lamp",
+      "category": "led-floral-lamps",
+      "categoryLabel": "LED Floral Lamps",
+      "price": 1299,
+      "compareAtPrice": null,
+      "rating": 4.9,
+      "reviewCount": 21,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Warm Glow",
+      "stock": 7,
+      "craftTime": "4 hours per lamp",
+      "dimensions": "Height 33 cm · Base Ø 13 cm",
+      "shortDescription": "Illuminated golden chenille sunflower rising above a ring of handcrafted cream mini roses.",
+      "description": "Golden sunshine captured for cozy nights. Radiant yellow pipe cleaner petals diffuse soft warm fairy lights around a dark velvety center, anchored in a lush emerald coil encircled by six sculpted ivory mini roses.",
+      "image": "/images/sunflower-led-lamp.jpg",
+      "gallery": [
+        "/images/sunflower-led-lamp.jpg",
+        "/images/pink-lotus-led-lamp.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Standard Sunflower Lamp",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Gift Boxed + Extra Roses",
+          "priceDelta": 250
+        }
+      ],
+      "colors": [
+        "Golden Sunflower & Cream"
+      ],
+      "careNotes": [
+        "Battery switch tucked neatly under base; wipe gently with a dry brush."
+      ]
+    },
+    {
+      "id": "bc-013",
+      "slug": "periwinkle-plush-azure-lily-bouquet",
+      "name": "Periwinkle Plush & Azure Lily Bouquet",
+      "category": "plush-bouquets",
+      "categoryLabel": "Plush Bouquets",
+      "price": 1699,
+      "compareAtPrice": null,
+      "rating": 4.9,
+      "reviewCount": 17,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Limited Batch",
+      "stock": 5,
+      "craftTime": "5 hours per bouquet",
+      "dimensions": "Height 44 cm · Width 34 cm",
+      "shortDescription": "Pastel-blue Stitch plush framed by glowing ivory & ice-blue chenille lilies and cobalt blossoms.",
+      "description": "A serene cool-toned arrangement pairing three sculptural ice-blue and snow-white velvet lilies with cobalt mini-daisies and a soft plush keepsake, finished in layered periwinkle paper and sheer sky ribbon.",
+      "image": "/images/stitch-azure-lily-bouquet.jpg",
+      "gallery": [
+        "/images/stitch-azure-lily-bouquet.jpg",
+        "/images/stitch-blue-bouquet.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Standard Plush + 3 Lilies",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Deluxe + Fairy Lights",
+          "priceDelta": 300
+        }
+      ],
+      "colors": [
+        "Periwinkle & Ice Blue"
+      ],
+      "careNotes": [
+        "Keep paper pleats dry; gently fluff organza bow upon arrival."
+      ]
+    },
+    {
+      "id": "bc-014",
+      "slug": "peach-pearl-lily-kitty-bouquet",
+      "name": "Peach Pearl Lily & Kitty Bouquet",
+      "category": "plush-bouquets",
+      "categoryLabel": "Plush Bouquets",
+      "price": 1799,
+      "compareAtPrice": 2099,
+      "rating": 5,
+      "reviewCount": 24,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Pearl Trim",
+      "stock": 6,
+      "craftTime": "5.5 hours per bouquet",
+      "dimensions": "Height 46 cm · Width 36 cm",
+      "shortDescription": "Pastel peach & pearl-lace wrapped bouquet with blush lilies, peach tulips, and pink kitty plush.",
+      "description": "Romantic pastel tones meet intricate detailing. Blush-tipped white chenille lilies, plump peach tulips, and cherry blossom sprigs surround a pink-overalls kitty plush inside pearl-beaded tulle lace and translucent iridescent ribbon.",
+      "image": "/images/peach-pearl-kitty-bouquet.jpg",
+      "gallery": [
+        "/images/peach-pearl-kitty-bouquet.jpg",
+        "/images/plush-kitty-lily-pink.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Pearl Lace Wrap Edition",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Pearl Lace + Warm Fairy Lights",
+          "priceDelta": 300
+        }
+      ],
+      "colors": [
+        "Peach & Blush",
+        "Rose & Cream"
+      ],
+      "careNotes": [
+        "Pearl tulle cuff stays crisp inside our reinforced gift carton."
+      ]
+    },
+    {
+      "id": "bc-015",
+      "slug": "sunflower-cascade-wall-mirror",
+      "name": "Sunflower Cascade Wall Mirror",
+      "category": "framed-decor",
+      "categoryLabel": "Home & Wall Decor",
+      "price": 1499,
+      "compareAtPrice": null,
+      "rating": 4.9,
+      "reviewCount": 15,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Statement Decor",
+      "stock": 4,
+      "craftTime": "6 hours per mirror",
+      "dimensions": "Total Drop 62 cm · Mirror Ø 28 cm",
+      "shortDescription": "Round vanity mirror framed in yellow chenille sunflower petals, faux pearls, and hanging garlands.",
+      "description": "Functional wall art for entryways, dressing corners, and dorms. A clear circular mirror is ringed with sculpted bright-yellow velvet sunflower petals and a pearl border, finished with cascading emerald stems dotted with twenty-three miniature sunflowers.",
+      "image": "/images/sunflower-wall-mirror.jpg",
+      "gallery": [
+        "/images/sunflower-wall-mirror.jpg",
+        "/images/sunflower-shadowbox.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "28 cm Mirror + Garland Drop",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "35 cm Large Mirror Edition",
+          "priceDelta": 450
+        }
+      ],
+      "colors": [
+        "Sunburst Yellow & Pearl"
+      ],
+      "careNotes": [
+        "Clean mirror glass with a slightly damp microfiber cloth; avoid wetting chenille petals.",
+        "Includes heavy-duty wall hook."
+      ]
+    },
+    {
+      "id": "bc-016",
+      "slug": "good-luck-sunflower-gift-card",
+      "name": "Good Luck Sunflower Gift Card",
+      "category": "bookmarks-gifts",
+      "categoryLabel": "Bookmarks, Cards & Tech",
+      "price": 299,
+      "compareAtPrice": 399,
+      "rating": 4.9,
+      "reviewCount": 27,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Party Favor",
+      "stock": 32,
+      "craftTime": "50 mins per card",
+      "dimensions": "Card 22 cm × 10 cm",
+      "shortDescription": "Mini golden sunflower, daisies, and pink sprigs tied with sheer organza ribbon on a pastel card.",
+      "description": "Made for exam wishes, new jobs, teacher appreciation, and event giveaways. A bright chenille sunflower cluster with tiny white chamomile daisies and blush sprigs is hand-tied onto a pastel keepsake card with a luminous organza bow.",
+      "image": "/images/sunflower-gift-cards.jpg",
+      "gallery": [
+        "/images/sunflower-gift-cards.jpg",
+        "/images/tulip-gift-boxes.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Single Gift Card",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Event Pack of 5 Cards",
+          "priceDelta": 1450
+        }
+      ],
+      "colors": [
+        "Pastel Lavender Card",
+        "Blush & Cream Card"
+      ],
+      "careNotes": [
+        "Write a personal message on the reverse side of the cardstock sleeve."
+      ]
+    },
+    {
+      "id": "bc-017",
+      "slug": "blush-tulip-duo-keepsake-card",
+      "name": "Blush Tulip Duo Keepsake Card",
+      "category": "bookmarks-gifts",
+      "categoryLabel": "Bookmarks, Cards & Tech",
+      "price": 349,
+      "compareAtPrice": 449,
+      "rating": 5,
+      "reviewCount": 33,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Sweet Gift",
+      "stock": 25,
+      "craftTime": "1 hour per card",
+      "dimensions": "Card 24 cm × 11 cm",
+      "shortDescription": "Two velvety pink pipe cleaner tulips tied with a satin blush bow and pearl pin on a keepsake card.",
+      "description": "A charming alternative to paper greeting cards. Twin plump blush-pink chenille tulips with sculpted green leaves are secured onto a soft botanical card with a dusty-rose satin ribbon and sparkling center pin.",
+      "image": "/images/pink-tulip-duo-card.jpg",
+      "gallery": [
+        "/images/pink-tulip-duo-card.jpg",
+        "/images/tulip-gift-boxes.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Single Tulip Duo Card",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Gift Set of 2 Cards",
+          "priceDelta": 350
+        }
+      ],
+      "colors": [
+        "Blush Pink Satin",
+        "Dusty Rose"
+      ],
+      "careNotes": [
+        "Stems can be lifted off the card later and displayed in a mini bud vase."
+      ]
+    },
+    {
+      "id": "bc-018",
+      "slug": "sacred-lotus-pond-centerpiece",
+      "name": "Sacred Lotus Pond Centerpiece",
+      "category": "framed-decor",
+      "categoryLabel": "Home & Wall Decor",
+      "price": 1599,
+      "compareAtPrice": 1899,
+      "rating": 5,
+      "reviewCount": 23,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Festive Altar",
+      "stock": 7,
+      "craftTime": "6 hours per centerpiece",
+      "dimensions": "Width 26 cm · Height 24 cm",
+      "shortDescription": "Multi-bloom pink & ruby lotus pond diorama with coiled emerald base, buds, and golden stamens.",
+      "description": "Crafted as a serene centerpiece for festive altars, console tables, and housewarmings. Features a grand layered lotus backdrop flanked by twin upright buds and four open golden-centered lotuses resting on a coiled forest-green pond base.",
+      "image": "/images/lotus-pond-centerpiece.jpg",
+      "gallery": [
+        "/images/lotus-pond-centerpiece.jpg",
+        "/images/pink-lotus-led-lamp.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Standard 7-Bloom Lotus Pond",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "With Warm Fairy Lights",
+          "priceDelta": 250
+        }
+      ],
+      "colors": [
+        "Lotus Pink & Emerald"
+      ],
+      "careNotes": [
+        "Place on a flat console or altar; dust gently with a soft brush."
+      ]
+    },
+    {
+      "id": "bc-019",
+      "slug": "blush-botanical-3d-canvas-art",
+      "name": "Blush Botanical 3D Canvas Art",
+      "category": "framed-decor",
+      "categoryLabel": "Home & Wall Decor",
+      "price": 1199,
+      "compareAtPrice": null,
+      "rating": 4.9,
+      "reviewCount": 18,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "3D Wall Art",
+      "stock": 9,
+      "craftTime": "4 hours per canvas",
+      "dimensions": "Canvas 30 cm × 24 cm",
+      "shortDescription": "Stretched white canvas adorned with 3D pink lilies, blush tulip, lavender sprig, pearls, and bow.",
+      "description": "A gallery-worthy tactile bouquet mounted directly onto a crisp white artist canvas. Sculpted hibiscus-pink lilies, a velvet blush tulip, miniature crimson blossoms, pearls, and a sheer satin ribbon turn any wall or study desk into a soft botanical corner.",
+      "image": "/images/pink-lily-canvas-art.jpg",
+      "gallery": [
+        "/images/pink-lily-canvas-art.jpg",
+        "/images/sunflower-shadowbox.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "10×12 Stretched Canvas",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "With Wooden Desk Easel",
+          "priceDelta": 200
+        }
+      ],
+      "colors": [
+        "Blush & Crimson",
+        "Pastel Lavender"
+      ],
+      "careNotes": [
+        "Hang on a standard wall pin or rest on a shelf easel."
+      ]
+    },
+    {
+      "id": "bc-020",
+      "slug": "petal-velvet-jewelry-watch-tray",
+      "name": "Petal Velvet Jewelry & Watch Tray",
+      "category": "framed-decor",
+      "categoryLabel": "Home & Wall Decor",
+      "price": 699,
+      "compareAtPrice": 849,
+      "rating": 4.9,
+      "reviewCount": 31,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Vanity Organizer",
+      "stock": 14,
+      "craftTime": "2.5 hours per tray",
+      "dimensions": "Diameter 18 cm · Height 5 cm",
+      "shortDescription": "Plush lilac-pink chenille blossom bowl for watches, rings, bangles, and bedside jewelry.",
+      "description": "Soft velvet petals cup gently around your everyday watches, rings, and earrings so metal clasps never scratch against hard stone surfaces. Backed by sculpted emerald leaves underneath for stability.",
+      "image": "/images/petal-jewelry-tray.jpg",
+      "gallery": [
+        "/images/petal-jewelry-tray.jpg",
+        "/images/mini-potted-blooms.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Standard 18 cm Vanity Dish",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Pair of 2 Matching Dishes",
+          "priceDelta": 650
+        }
+      ],
+      "colors": [
+        "Soft Lilac Pink",
+        "Warm Ivory"
+      ],
+      "careNotes": [
+        "Reshape cupped petals by hand anytime; keep dry."
+      ]
+    },
+    {
+      "id": "bc-021",
+      "slug": "custom-name-floral-wall-hoop",
+      "name": "Custom Name Floral Wall Hoop",
+      "category": "framed-decor",
+      "categoryLabel": "Home & Wall Decor",
+      "price": 999,
+      "compareAtPrice": null,
+      "rating": 5,
+      "reviewCount": 26,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Custom Name",
+      "stock": 10,
+      "craftTime": "3.5 hours per hoop",
+      "dimensions": "Outer Hoop Ø 25 cm",
+      "shortDescription": "Personalized cursive wire-chenille name wreath framed with blush & ivory lilies and pearl accents.",
+      "description": "Hand-lettered with cream velvet pipe cleaners inside a pearl-dotted double ring adorned with blush pink and warm ivory lilies plus a dainty bow. Share any name in your checkout gift note for nursery doors, dorms, or bridesmaid keepsakes.",
+      "image": "/images/custom-name-floral-hoop.jpg",
+      "gallery": [
+        "/images/custom-name-floral-hoop.jpg",
+        "/images/pink-lily-canvas-art.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "25 cm Personalized Hoop",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "32 cm Grand Door Wreath",
+          "priceDelta": 350
+        }
+      ],
+      "colors": [
+        "Blush & Cream",
+        "Sage & Ivory"
+      ],
+      "careNotes": [
+        "Leave your custom name (up to 10 letters) in the checkout gift note."
+      ]
+    },
+    {
+      "id": "bc-022",
+      "slug": "blossom-chameleon-desk-buddy",
+      "name": "Blossom Chameleon Desk Buddy",
+      "category": "desk-pots-magnets",
+      "categoryLabel": "Vases, Pots & Desk Decor",
+      "price": 549,
+      "compareAtPrice": null,
+      "rating": 4.9,
+      "reviewCount": 22,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Handmade Critter",
+      "stock": 15,
+      "craftTime": "2 hours per buddy",
+      "dimensions": "Length 16 cm · Height 10 cm",
+      "shortDescription": "Playful lime-green coiled chenille chameleon with curled tail and pink floral crown.",
+      "description": "Inspired by storybooks and whimsical studio desks. Coiled from soft moss-green pipe cleaners with expressive glossy eyes, spiked crest, spiral tail, and a tiny pink-and-butter blossom perched beside its ear.",
+      "image": "/images/pascal-chameleon-charm.jpg",
+      "gallery": [
+        "/images/pascal-chameleon-charm.jpg",
+        "/images/mini-potted-blooms.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Standard Desk Buddy",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "With Keychain / Bag Clip",
+          "priceDelta": 100
+        }
+      ],
+      "colors": [
+        "Meadow Green & Pink Flower"
+      ],
+      "careNotes": [
+        "Poseable tail wraps gently around monitor stands or shelf edges."
+      ]
+    },
+    {
+      "id": "bc-023",
+      "slug": "cherry-blossom-charger-cable-vine",
+      "name": "Cherry Blossom Charger Cable Vine",
+      "category": "bookmarks-gifts",
+      "categoryLabel": "Bookmarks, Cards & Tech",
+      "price": 449,
+      "compareAtPrice": 549,
+      "rating": 4.8,
+      "reviewCount": 38,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Cable Protector",
+      "stock": 26,
+      "craftTime": "1.5 hours per vine",
+      "dimensions": "Fits 1m to 1.5m charging cables",
+      "shortDescription": "Forest-green chenille vine with pearl-centered pink cherry blossoms to wrap and protect cables.",
+      "description": "Turn everyday phone chargers and headphone cords into a trailing spring vine while reinforcing cord bends against fraying. Soft emerald chenille wraps cleanly around any USB-C or Lightning cable and blooms with tiny blush cherry blossoms.",
+      "image": "/images/floral-charger-vine.jpg",
+      "gallery": [
+        "/images/floral-charger-vine.jpg",
+        "/images/diy-flower-bookmarks.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "1m Vine Wrap (DIY / Pre-Wrapped)",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "2m Extended Laptop Cord Vine",
+          "priceDelta": 250
+        }
+      ],
+      "colors": [
+        "Sakura Pink & Emerald",
+        "Lavender & Sage"
+      ],
+      "careNotes": [
+        "Charger brick/cable not included—wraps effortlessly onto any existing cord."
+      ]
+    },
+    {
+      "id": "bc-024",
+      "slug": "polaroid-memory-lily-tulip-bouquet",
+      "name": "Polaroid Memory Lily & Tulip Bouquet",
+      "category": "floral-bouquets",
+      "categoryLabel": "Floral Bouquets",
+      "price": 1699,
+      "compareAtPrice": 1999,
+      "rating": 5,
+      "reviewCount": 29,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "badge": "Memory Gift",
+      "stock": 9,
+      "craftTime": "5 hours per bouquet",
+      "dimensions": "Height 45 cm · Width 35 cm",
+      "shortDescription": "Blush & ivory lilies, crimson tulips, and two custom Polaroid prints tucked inside pearl-pink wrap.",
+      "description": "Our most heartfelt friendship and anniversary gift. Lush blush-and-white velvet lilies, red and rose tulips, and eucalyptus sprigs cradle two custom-printed mini Polaroid snapshots inside crisp ivory-and-gold trimmed paper and iridescent ribbon.",
+      "image": "/images/polaroid-lily-bouquet.jpg",
+      "gallery": [
+        "/images/polaroid-lily-bouquet.jpg",
+        "/images/blush-fairy-tulip-lily-bouquet.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Bouquet + 2 Custom Polaroids",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Bouquet + 4 Polaroids + Fairy Lights",
+          "priceDelta": 300
+        }
+      ],
+      "colors": [
+        "Blush, Crimson & Ivory"
+      ],
+      "careNotes": [
+        "Send your 2–4 photos after checkout—we print on matte archival photo stock."
+      ]
+    },
+    {
+      "id": "bc-025",
+      "slug": "crimson-heart-blossom-bouquet",
+      "name": "Crimson Heart Blossom Bouquet",
+      "category": "floral-bouquets",
+      "categoryLabel": "Floral Bouquets",
+      "price": 1549,
+      "compareAtPrice": null,
+      "rating": 5,
+      "reviewCount": 35,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "badge": "Romantic Pick",
+      "stock": 8,
+      "craftTime": "5 hours per heart",
+      "dimensions": "Height 44 cm · Width 33 cm",
+      "shortDescription": "Sculpted crimson heart formed from pearl-centered velvet mini blooms in pleated white tulle.",
+      "description": "An unmistakable declaration of love crafted from over forty miniature crimson chenille blossoms dotted with ivory pearls, shaped into an open heart and dressed in pearl-trimmed sheer white tulle with a satin scarlet bow.",
+      "image": "/images/crimson-heart-bouquet.jpg",
+      "gallery": [
+        "/images/crimson-heart-bouquet.jpg",
+        "/images/crimson-velvet-lily-bouquet.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Classic Red Heart Bouquet",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "With Warm Micro Fairy Lights",
+          "priceDelta": 250
+        }
+      ],
+      "colors": [
+        "Deep Crimson & Ivory Tulle",
+        "Blush Pink & White Tulle"
+      ],
+      "careNotes": [
+        "Rigid heart armature keeps its crisp silhouette permanently."
+      ]
+    },
+    {
+      "id": "bc-026",
+      "slug": "cobalt-ice-lily-glow-bouquet",
+      "name": "Cobalt & Ice Lily Glow Bouquet",
+      "category": "floral-bouquets",
+      "categoryLabel": "Floral Bouquets",
+      "price": 1199,
+      "compareAtPrice": null,
+      "rating": 4.8,
+      "reviewCount": 16,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Backlit Wrap",
+      "stock": 11,
+      "craftTime": "3.5 hours per bouquet",
+      "dimensions": "Height 38 cm · Width 28 cm",
+      "shortDescription": "Blue-edged ivory velvet lily with royal and ice-blue tulips wrapped in luminous sky paper.",
+      "description": "Cool ocean tones come alive with a central ivory lily edged in cobalt blue, flanked by plump royal-blue and glacier-blue tulips and white daisy clusters, tied with a soft sky satin bow.",
+      "image": "/images/cobalt-blue-lily-bouquet.jpg",
+      "gallery": [
+        "/images/cobalt-blue-lily-bouquet.jpg",
+        "/images/stitch-blue-bouquet.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Standard 5-Stem Wrap",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "With Warm Fairy Lights",
+          "priceDelta": 200
+        }
+      ],
+      "colors": [
+        "Cobalt & Glacier Blue"
+      ],
+      "careNotes": [
+        "Keep paper pleats dry; gently fluff satin ribbon on unboxing."
+      ]
+    },
+    {
+      "id": "bc-027",
+      "slug": "royal-crimson-velvet-lily-bouquet",
+      "name": "Royal Crimson Velvet Lily Bouquet",
+      "category": "floral-bouquets",
+      "categoryLabel": "Floral Bouquets",
+      "price": 1449,
+      "compareAtPrice": 1699,
+      "rating": 4.9,
+      "reviewCount": 24,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Velvet Luxe",
+      "stock": 9,
+      "craftTime": "4.5 hours per bouquet",
+      "dimensions": "Height 42 cm · Width 32 cm",
+      "shortDescription": "Deep burgundy-red lilies edged in cream with pearl-centered buttercream blooms and spiral curls.",
+      "description": "Rich, moody elegance for anniversaries and formal celebrations. Two bold wine-crimson lilies outlined in warm cream sit among pearl-beaded champagne blossoms and coiled burgundy tendrils inside deep maroon matte wrap.",
+      "image": "/images/crimson-velvet-lily-bouquet.jpg",
+      "gallery": [
+        "/images/crimson-velvet-lily-bouquet.jpg",
+        "/images/crimson-heart-bouquet.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "2 Grand Lilies + 6 Daisies",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "3 Grand Lilies + Gift Box",
+          "priceDelta": 400
+        }
+      ],
+      "colors": [
+        "Burgundy & Champagne"
+      ],
+      "careNotes": [
+        "Avoid direct harsh sunlight to preserve deep wine pigment."
+      ]
+    },
+    {
+      "id": "bc-028",
+      "slug": "blush-tulip-lily-fairy-bouquet",
+      "name": "Blush Tulip & Lily Fairy Bouquet",
+      "category": "floral-bouquets",
+      "categoryLabel": "Floral Bouquets",
+      "price": 1499,
+      "compareAtPrice": 1749,
+      "rating": 5,
+      "reviewCount": 41,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "badge": "Fairy Lights",
+      "stock": 12,
+      "craftTime": "4.5 hours per bouquet",
+      "dimensions": "Height 42 cm · Width 33 cm",
+      "shortDescription": "Pastel blush & cream tulips, pink ruffled lilies, curled sage stems, and warm twinkling lights.",
+      "description": "Soft romance illuminated from within. Plump rose-pink and cream velvet tulips rise behind snowy-edged blush lilies and whimsical coiled eucalyptus stems, all threaded with warm micro-LED lights and tied in sheer organza.",
+      "image": "/images/blush-fairy-tulip-lily-bouquet.jpg",
+      "gallery": [
+        "/images/blush-fairy-tulip-lily-bouquet.jpg",
+        "/images/polaroid-lily-bouquet.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "9-Stem Bouquet + Fairy Lights",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "13-Stem Grand Edition",
+          "priceDelta": 450
+        }
+      ],
+      "colors": [
+        "Blush & Cream"
+      ],
+      "careNotes": [
+        "Micro-LED switch is tucked discreetly behind the organza bow."
+      ]
+    },
+    {
+      "id": "bc-029",
+      "slug": "sunset-amber-rust-lily-bouquet",
+      "name": "Sunset Amber & Rust Lily Bouquet",
+      "category": "floral-bouquets",
+      "categoryLabel": "Floral Bouquets",
+      "price": 1399,
+      "compareAtPrice": null,
+      "rating": 4.9,
+      "reviewCount": 19,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Warm Autumn",
+      "stock": 8,
+      "craftTime": "4.5 hours per bouquet",
+      "dimensions": "Height 42 cm · Width 32 cm",
+      "shortDescription": "Terracotta-rust and marigold lilies paired with cream & crimson tulips in pearl-beaded tulle.",
+      "description": "Warm sunset hues crafted for autumn birthdays and cozy home styling. Rust-crimson and amber-gold chenille lilies mingle with ivory and burgundy tulips, playful curled tendrils, and pearl-studded champagne tulle.",
+      "image": "/images/sunset-amber-lily-bouquet.jpg",
+      "gallery": [
+        "/images/sunset-amber-lily-bouquet.jpg",
+        "/images/crimson-velvet-lily-bouquet.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Sunset Wrap + Pearl Tulle",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "With Warm Fairy Lights",
+          "priceDelta": 250
+        }
+      ],
+      "colors": [
+        "Amber, Rust & Wine"
+      ],
+      "careNotes": [
+        "Dust gently with a cool hairdryer or dry soft brush."
+      ]
+    },
+    {
+      "id": "bc-030",
+      "slug": "obsidian-ivory-noir-lily-bouquet",
+      "name": "Obsidian & Ivory Noir Lily Bouquet",
+      "category": "floral-bouquets",
+      "categoryLabel": "Floral Bouquets",
+      "price": 1499,
+      "compareAtPrice": null,
+      "rating": 4.9,
+      "reviewCount": 21,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Monochrome",
+      "stock": 6,
+      "craftTime": "4.5 hours per bouquet",
+      "dimensions": "Height 43 cm · Width 31 cm",
+      "shortDescription": "Bold black-and-white striped velvet lilies with ivory spirals in monochrome black-edged wrap.",
+      "description": "High-fashion botanical drama in black and ivory. Crisp tuxedo-striped chenille lilies and snow-white blossoms rise from layered black-bordered florist paper, cuffed with sheer white tulle and ivory lace ribbon.",
+      "image": "/images/noir-black-white-lily-bouquet.jpg",
+      "gallery": [
+        "/images/noir-black-white-lily-bouquet.jpg",
+        "/images/black-lily-led-lamp.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Monochrome Noir Bouquet",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "With Cool White Fairy Lights",
+          "priceDelta": 250
+        }
+      ],
+      "colors": [
+        "Obsidian & Ivory"
+      ],
+      "careNotes": [
+        "Keep ivory tulle cuff away from damp surfaces."
+      ]
+    },
+    {
+      "id": "bc-031",
+      "slug": "twilight-lavender-lily-blush-wrap",
+      "name": "Twilight Lavender & Lily (Blush Wrap)",
+      "category": "floral-bouquets",
+      "categoryLabel": "Floral Bouquets",
+      "price": 1299,
+      "compareAtPrice": 1499,
+      "rating": 4.9,
+      "reviewCount": 20,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Soft Pastel",
+      "stock": 10,
+      "craftTime": "4 hours per bouquet",
+      "dimensions": "Height 40 cm · Width 30 cm",
+      "shortDescription": "Four tall purple lavender stems and periwinkle lilies nestled in luminous blush-pink wrap.",
+      "description": "Soft lavender fields wrapped in rosewater pink. Textured violet lavender spikes stand above wide periwinkle-blue lilies and blush rosebuds, finished with a pearl-edged champagne satin bow.",
+      "image": "/images/lavender-blush-wrap-bouquet.jpg",
+      "gallery": [
+        "/images/lavender-blush-wrap-bouquet.jpg",
+        "/images/lavender-lilac-wrap-bouquet.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Blush Wrap + Warm Glow Lights",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Deluxe 6-Spike Lavender Edition",
+          "priceDelta": 350
+        }
+      ],
+      "colors": [
+        "Lavender & Blush Pink"
+      ],
+      "careNotes": [
+        "Reshape lavender tips lightly by hand after unboxing."
+      ]
+    },
+    {
+      "id": "bc-032",
+      "slug": "royal-lilac-lavender-lily-bouquet",
+      "name": "Royal Lilac Lavender & Lily Bouquet",
+      "category": "floral-bouquets",
+      "categoryLabel": "Floral Bouquets",
+      "price": 1299,
+      "compareAtPrice": null,
+      "rating": 4.9,
+      "reviewCount": 18,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Violet Edit",
+      "stock": 11,
+      "craftTime": "4 hours per bouquet",
+      "dimensions": "Height 40 cm · Width 30 cm",
+      "shortDescription": "Deep violet lavender sprigs and sky-lilac lilies wrapped in vivid purple paper & pearl ribbon.",
+      "description": "A monochromatic study in purple and lilac. Rich violet chenille lavender stalks pair with soft periwinkle lilies and plum-centered white florets inside crisp two-tone lilac wrapping and pearl-trimmed organza.",
+      "image": "/images/lavender-lilac-wrap-bouquet.jpg",
+      "gallery": [
+        "/images/lavender-lilac-wrap-bouquet.jpg",
+        "/images/lavender-blush-wrap-bouquet.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Standard Lilac Bouquet",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "With Fairy Lights + Card",
+          "priceDelta": 250
+        }
+      ],
+      "colors": [
+        "Royal Violet & Lilac"
+      ],
+      "careNotes": [
+        "Pearl organza ribbon arrives pre-tied and gift-ready."
+      ]
+    },
+    {
+      "id": "bc-033",
+      "slug": "sweet-chocolate-lily-gift-bouquet",
+      "name": "Sweet Chocolate & Lily Gift Bouquet",
+      "category": "floral-bouquets",
+      "categoryLabel": "Floral Bouquets",
+      "price": 1599,
+      "compareAtPrice": 1849,
+      "rating": 5,
+      "reviewCount": 26,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Mother’s Day / Gift",
+      "stock": 10,
+      "craftTime": "4 hours per bouquet",
+      "dimensions": "Height 42 cm · Width 34 cm",
+      "shortDescription": "Blush pink lily, twin tulips, white daisies, greeting card, and chocolate bars in peach wrap.",
+      "description": "Combines everlasting chenille florals with sweet indulgence. A blush velvet lily, two plump tulips, and white chamomile daisies sit beside assorted chocolate bars and a botanical greeting card wrapped in soft peach paper.",
+      "image": "/images/chocolate-lily-bouquet.jpg",
+      "gallery": [
+        "/images/chocolate-lily-bouquet.jpg",
+        "/images/birthday-tulip-bouquet.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "3 Chocolates + Greeting Card",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Deluxe 5 Chocolates + Fairy Lights",
+          "priceDelta": 300
+        }
+      ],
+      "colors": [
+        "Peach & Blush Pink"
+      ],
+      "careNotes": [
+        "Keep bouquet in a cool dry spot so chocolates stay fresh prior to gifting."
+      ]
+    },
+    {
+      "id": "bc-034",
+      "slug": "stargazer-pink-lily-tulip-bouquet",
+      "name": "Stargazer Pink Lily & Tulip Bouquet",
+      "category": "floral-bouquets",
+      "categoryLabel": "Floral Bouquets",
+      "price": 1499,
+      "compareAtPrice": null,
+      "rating": 4.9,
+      "reviewCount": 28,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Striped Stargazer",
+      "stock": 9,
+      "craftTime": "5 hours per bouquet",
+      "dimensions": "Height 44 cm · Width 34 cm",
+      "shortDescription": "Vibrant magenta-striped stargazer lilies, blushing tulips, and spiral lime tendrils in pink wrap.",
+      "description": "Inspired by real Oriental stargazer lilies. Hand-shaded pink and snow-white ruffled petals with dark brown stamen tips bloom beside ombre rose tulips and playful curled green stems wrapped in pastel blush paper.",
+      "image": "/images/stargazer-pink-lily-bouquet.jpg",
+      "gallery": [
+        "/images/stargazer-pink-lily-bouquet.jpg",
+        "/images/blush-fairy-tulip-lily-bouquet.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "2 Stargazer Lilies + 2 Tulips",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "3 Stargazer Lilies + Fairy Lights",
+          "priceDelta": 400
+        }
+      ],
+      "colors": [
+        "Magenta & Blush",
+        "Soft Rose"
+      ],
+      "careNotes": [
+        "Arrives wrapped with a sheer lilac organza bow."
+      ]
+    },
+    {
+      "id": "bc-035",
+      "slug": "pleated-single-pink-tulip-stem",
+      "name": "Pleated Single Pink Tulip Stem",
+      "category": "bookmarks-gifts",
+      "categoryLabel": "Bookmarks, Cards & Tech",
+      "price": 299,
+      "compareAtPrice": 399,
+      "rating": 4.9,
+      "reviewCount": 44,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Single Stem",
+      "stock": 35,
+      "craftTime": "45 mins per stem",
+      "dimensions": "Height 32 cm · Width 14 cm",
+      "shortDescription": "Vibrant coral-pink chenille tulip cradled in pleated white crepe paper with a crisp satin bow.",
+      "description": "Minimalist, graceful, and budget-friendly for thank-you gestures, Valentine handouts, and dinner place settings. One lush velvety pink tulip rests inside an accordion-pleated white fan wrap tied with satin ribbon.",
+      "image": "/images/single-pink-tulip-pleated.jpg",
+      "gallery": [
+        "/images/single-pink-tulip-pleated.jpg",
+        "/images/tulip-gift-boxes.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Single Wrapped Tulip",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Bundle of 3 Wrapped Stems",
+          "priceDelta": 650
+        }
+      ],
+      "colors": [
+        "Coral Pink & White",
+        "Crimson & Ivory"
+      ],
+      "careNotes": [
+        "Keep paper pleats dry; dust petals gently."
+      ]
+    },
+    {
+      "id": "bc-036",
+      "slug": "birthday-blush-cream-tulip-bouquet",
+      "name": "Birthday Blush & Cream Tulip Bouquet",
+      "category": "floral-bouquets",
+      "categoryLabel": "Floral Bouquets",
+      "price": 1299,
+      "compareAtPrice": 1499,
+      "rating": 5,
+      "reviewCount": 32,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Birthday Ready",
+      "stock": 12,
+      "craftTime": "4 hours per bouquet",
+      "dimensions": "Height 41 cm · Width 31 cm",
+      "shortDescription": "Six rose-pink and creamy-ivory tulips with baby’s-breath clusters and Happy Birthday card.",
+      "description": "Ready to celebrate right out of the box. Three rose-pink and three warm-ivory sculpted chenille tulips mingle with fluffy white baby’s-breath sprigs and a crisp Happy Birthday card framed in pink-and-white wrap and burgundy ribbon.",
+      "image": "/images/birthday-tulip-bouquet.jpg",
+      "gallery": [
+        "/images/birthday-tulip-bouquet.jpg",
+        "/images/polaroid-lily-bouquet.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "6 Tulips + Birthday Card",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "9 Tulips + Fairy Lights",
+          "priceDelta": 400
+        }
+      ],
+      "colors": [
+        "Rose & Cream"
+      ],
+      "careNotes": [
+        "Custom message can be printed on the Happy Birthday insert."
+      ]
+    },
+    {
+      "id": "bc-037",
+      "slug": "starry-night-art-sunflower-bouquet",
+      "name": "Starry Night Art & Sunflower Bouquet",
+      "category": "floral-bouquets",
+      "categoryLabel": "Floral Bouquets",
+      "price": 1749,
+      "compareAtPrice": null,
+      "rating": 5,
+      "reviewCount": 25,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "badge": "Artisan Collector",
+      "stock": 7,
+      "craftTime": "5.5 hours per bouquet",
+      "dimensions": "Height 46 cm · Width 36 cm",
+      "shortDescription": "Golden sunflower, cobalt & amber tulips, blue daisies, and Van Gogh Starry Night print in black wrap.",
+      "description": "A gallery-inspired homage to Van Gogh’s Starry Night. Radiant golden-yellow and sky-blue chenille tulips surround a sunny sunflower and cobalt daisies, framed against a fine-art Starry Night print in dramatic matte black florist paper.",
+      "image": "/images/starry-night-bouquet.jpg",
+      "gallery": [
+        "/images/starry-night-bouquet.jpg",
+        "/images/cobalt-blue-lily-bouquet.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Standard Art Bouquet",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "With Warm Fairy Lights",
+          "priceDelta": 250
+        }
+      ],
+      "colors": [
+        "Cobalt & Sunburst Gold"
+      ],
+      "careNotes": [
+        "Matte black paper wrap resists creasing inside our rigid box."
+      ]
+    },
+    {
+      "id": "bc-038",
+      "slug": "espresso-ivory-lily-wall-wreath",
+      "name": "Espresso & Ivory Lily Wall Wreath",
+      "category": "framed-decor",
+      "categoryLabel": "Home & Wall Decor",
+      "price": 949,
+      "compareAtPrice": null,
+      "rating": 4.9,
+      "reviewCount": 14,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Minimalist Wreath",
+      "stock": 9,
+      "craftTime": "3.5 hours per wreath",
+      "dimensions": "Hoop Ø 26 cm",
+      "shortDescription": "Chocolate-brown chenille ring adorned with three sculpted cream lilies, sage leaves, and velvet bow.",
+      "description": "Quiet luxury for entry doors and neutral living rooms. A warm espresso-wrapped circular frame anchors three lush warm-ivory velvet lilies with golden stamens, deep forest leaves, and a dainty top bow accented with a single pearl.",
+      "image": "/images/espresso-ivory-lily-wreath.jpg",
+      "gallery": [
+        "/images/espresso-ivory-lily-wreath.jpg",
+        "/images/blush-ivory-blossom-wreath.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "26 cm Door / Wall Hoop",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "32 cm Statement Hoop",
+          "priceDelta": 300
+        }
+      ],
+      "colors": [
+        "Espresso & Warm Ivory"
+      ],
+      "careNotes": [
+        "Suitable for indoor doors and covered hallways; keep dry."
+      ]
+    },
+    {
+      "id": "bc-039",
+      "slug": "fuchsia-rose-pearl-flower-wreath",
+      "name": "Fuchsia & Rose Pearl Flower Wreath",
+      "category": "framed-decor",
+      "categoryLabel": "Home & Wall Decor",
+      "price": 999,
+      "compareAtPrice": 1199,
+      "rating": 4.9,
+      "reviewCount": 19,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Bold Floral",
+      "stock": 8,
+      "craftTime": "4 hours per wreath",
+      "dimensions": "Hoop Ø 28 cm",
+      "shortDescription": "Vibrant fuchsia and bubblegum-pink five-petal flowers with pearl clusters on a green stem ring.",
+      "description": "Joyful tropical color for studios, dorm rooms, and festive doorways. Five bold fuchsia and rose-pink chenille hibiscus blooms accented with triple-pearl centers and pearl-dotted emerald leaves wrap a leafy green hanging ring.",
+      "image": "/images/fuchsia-pearl-wreath.jpg",
+      "gallery": [
+        "/images/fuchsia-pearl-wreath.jpg",
+        "/images/blush-ivory-blossom-wreath.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "28 cm Pearl Wreath",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "With Warm Fairy Lights",
+          "priceDelta": 200
+        }
+      ],
+      "colors": [
+        "Fuchsia & Bubblegum Pink"
+      ],
+      "careNotes": [
+        "Integrated top loop hangs effortlessly on any adhesive hook."
+      ]
+    },
+    {
+      "id": "bc-040",
+      "slug": "autumn-pumpkin-sunflower-wreath",
+      "name": "Autumn Pumpkin & Sunflower Wreath",
+      "category": "framed-decor",
+      "categoryLabel": "Home & Wall Decor",
+      "price": 1049,
+      "compareAtPrice": null,
+      "rating": 5,
+      "reviewCount": 22,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Seasonal Harvest",
+      "stock": 10,
+      "craftTime": "4.5 hours per wreath",
+      "dimensions": "Hoop Ø 28 cm",
+      "shortDescription": "Cozy fall wreath featuring a sculpted chenille pumpkin, sunflower, oak leaves, berries, and acorn.",
+      "description": "Celebrate cozy autumn afternoons year after year. A ribbed burnt-orange chenille pumpkin sits at the base of a rustic brown ring surrounded by golden sunflowers, wine-red dahlias, textured oak leaves, berries, and a tiny woven acorn.",
+      "image": "/images/autumn-pumpkin-wreath.jpg",
+      "gallery": [
+        "/images/autumn-pumpkin-wreath.jpg",
+        "/images/espresso-ivory-lily-wreath.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "28 cm Autumn Wreath",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "34 cm Front Door Wreath",
+          "priceDelta": 350
+        }
+      ],
+      "colors": [
+        "Harvest Spice & Gold"
+      ],
+      "careNotes": [
+        "Store flat in a dry box between seasons to keep leaf angles crisp."
+      ]
+    },
+    {
+      "id": "bc-041",
+      "slug": "blush-ivory-blossom-wall-wreath",
+      "name": "Blush & Ivory Blossom Wall Wreath",
+      "category": "framed-decor",
+      "categoryLabel": "Home & Wall Decor",
+      "price": 899,
+      "compareAtPrice": null,
+      "rating": 4.9,
+      "reviewCount": 16,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Nursery Favorite",
+      "stock": 11,
+      "craftTime": "3.5 hours per wreath",
+      "dimensions": "Hoop Ø 25 cm",
+      "shortDescription": "Alternating pastel blush-pink and snowy-white blossoms with forest leaves on a crisp white ring.",
+      "description": "Soft, airy, and timeless for nurseries, reading corners, and bedroom walls. Seven delicate pink-and-white chenille blossoms with golden-tipped stamens curve gracefully along a white-wrapped hoop with a woven green hanger.",
+      "image": "/images/blush-ivory-blossom-wreath.jpg",
+      "gallery": [
+        "/images/blush-ivory-blossom-wreath.jpg",
+        "/images/custom-name-floral-hoop.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "25 cm Nursery Hoop",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "With Custom Wooden Name Tag",
+          "priceDelta": 250
+        }
+      ],
+      "colors": [
+        "Blush & Snow White"
+      ],
+      "careNotes": [
+        "Lightweight enough for damage-free adhesive wall hooks."
+      ]
+    },
+    {
+      "id": "bc-042",
+      "slug": "white-daisy-ceramic-bud-vase",
+      "name": "White Daisy Ceramic Bud Vase",
+      "category": "desk-pots-magnets",
+      "categoryLabel": "Vases, Pots & Desk Decor",
+      "price": 799,
+      "compareAtPrice": 949,
+      "rating": 4.9,
+      "reviewCount": 23,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Minimalist Desk",
+      "stock": 14,
+      "craftTime": "2.5 hours per arrangement",
+      "dimensions": "Height 28 cm · Ceramic Bud Vase Included",
+      "shortDescription": "Tiered snow-white daisies with sunny yellow centers and buds arranged in a matte white bud vase.",
+      "description": "Clean Scandinavian botanical calm. Five crisp white chenille daisies and two tight upright daisy buds rise in a gentle vertical silhouette from a glossy teardrop white ceramic vase.",
+      "image": "/images/white-daisy-bud-vase.jpg",
+      "gallery": [
+        "/images/white-daisy-bud-vase.jpg",
+        "/images/pastel-lily-tulip-vase.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Arrangement + Ceramic Bud Vase",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Stems Only (Set of 5)",
+          "priceDelta": -200
+        }
+      ],
+      "colors": [
+        "Pure White & Marigold"
+      ],
+      "careNotes": [
+        "Ceramic vase is weighted to stay upright on desks and bookshelves."
+      ]
+    },
+    {
+      "id": "bc-043",
+      "slug": "blush-tulip-ribbed-ceramic-vase",
+      "name": "Blush Tulip Ribbed Ceramic Vase",
+      "category": "desk-pots-magnets",
+      "categoryLabel": "Vases, Pots & Desk Decor",
+      "price": 1099,
+      "compareAtPrice": 1299,
+      "rating": 5,
+      "reviewCount": 37,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "badge": "Tabletop Classic",
+      "stock": 13,
+      "craftTime": "3.5 hours per arrangement",
+      "dimensions": "Height 30 cm · Ribbed Cream Vase Included",
+      "shortDescription": "Six velvety blush-rose chenille tulips with sculpted emerald leaves in a fluted cream ceramic vase.",
+      "description": "Effortless everyday elegance for dining consoles and coffee tables. Six plush dusty-blush pipe cleaner tulips with realistic curved foliage are styled in a fluted matte-cream ceramic cylinder vase.",
+      "image": "/images/pink-tulips-ribbed-vase.jpg",
+      "gallery": [
+        "/images/pink-tulips-ribbed-vase.jpg",
+        "/images/pastel-lily-tulip-vase.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "6 Tulips + Tall Ribbed Vase",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "9 Tulips + Dual Vase Set",
+          "priceDelta": 550
+        }
+      ],
+      "colors": [
+        "Dusty Blush Rose",
+        "Warm Ivory"
+      ],
+      "careNotes": [
+        "Trim or bend wire stems anytime to adjust bouquet height."
+      ]
+    },
+    {
+      "id": "bc-044",
+      "slug": "cobalt-glacier-mixed-floral-pot",
+      "name": "Cobalt & Glacier Mixed Floral Pot",
+      "category": "desk-pots-magnets",
+      "categoryLabel": "Vases, Pots & Desk Decor",
+      "price": 1199,
+      "compareAtPrice": null,
+      "rating": 4.9,
+      "reviewCount": 18,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Blue Palette",
+      "stock": 9,
+      "craftTime": "4 hours per pot",
+      "dimensions": "Height 27 cm · Matte White Pot Included",
+      "shortDescription": "Royal cobalt lily, glacier-blue & navy tulips, lavender sprig, and daisies in a textured white pot.",
+      "description": "Rich jewel-toned blues balanced by airy ice-blue daisies and a golden-hearted anemone. Styled inside a wide matte-white ribbed ceramic planter for sunlit kitchen counters and office credenzas.",
+      "image": "/images/cobalt-mixed-floral-pot.jpg",
+      "gallery": [
+        "/images/cobalt-mixed-floral-pot.jpg",
+        "/images/azure-indigo-lily-vase.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Full Arrangement + Ceramic Pot",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "Deluxe + Fairy Lights",
+          "priceDelta": 200
+        }
+      ],
+      "colors": [
+        "Cobalt & Glacier Blue"
+      ],
+      "careNotes": [
+        "Arrives pre-arranged inside weighted foam inside the ceramic pot."
+      ]
+    },
+    {
+      "id": "bc-045",
+      "slug": "azure-indigo-rim-lily-vase",
+      "name": "Azure & Indigo Rim Lily Vase",
+      "category": "desk-pots-magnets",
+      "categoryLabel": "Vases, Pots & Desk Decor",
+      "price": 999,
+      "compareAtPrice": null,
+      "rating": 4.9,
+      "reviewCount": 15,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "badge": "Sculpted Lilies",
+      "stock": 10,
+      "craftTime": "3.5 hours per arrangement",
+      "dimensions": "Height 33 cm · Fluted Ceramic Vase Included",
+      "shortDescription": "Three sky-blue chenille lilies outlined in deep indigo velvet arranged in a tapered fluted vase.",
+      "description": "Crisp graphic contrast for modern minimalist interiors. Three wide sky-blue lilies edged with deep midnight-indigo piping and upright buds stand gracefully in a tapered fluted white stoneware vase.",
+      "image": "/images/azure-indigo-lily-vase.jpg",
+      "gallery": [
+        "/images/azure-indigo-lily-vase.jpg",
+        "/images/cobalt-mixed-floral-pot.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "3 Lilies + Tapered Vase",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "5 Lilies + Tapered Vase",
+          "priceDelta": 400
+        }
+      ],
+      "colors": [
+        "Sky Blue & Indigo"
+      ],
+      "careNotes": [
+        "Bendable stems allow wide or compact petal spreading."
+      ]
+    },
+    {
+      "id": "bc-046",
+      "slug": "pastel-lily-tulip-bedside-vase",
+      "name": "Pastel Lily & Tulip Bedside Vase",
+      "category": "desk-pots-magnets",
+      "categoryLabel": "Vases, Pots & Desk Decor",
+      "price": 1149,
+      "compareAtPrice": 1349,
+      "rating": 5,
+      "reviewCount": 27,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "badge": "Bedside Calm",
+      "stock": 12,
+      "craftTime": "4 hours per arrangement",
+      "dimensions": "Height 29 cm · Ribbed Ivory Vase Included",
+      "shortDescription": "Soft pink lily, lilac & rose tulips, and white daisies styled in a ribbed ivory ceramic vase.",
+      "description": "Designed to pair softly beside bedside candles and linen lampshades. Features one open blush-pink lily framed by pastel lavender and rose tulips plus crisp white daisies in a ribbed cream ceramic vessel.",
+      "image": "/images/pastel-lily-tulip-vase.jpg",
+      "gallery": [
+        "/images/pastel-lily-tulip-vase.jpg",
+        "/images/pink-tulips-ribbed-vase.jpg"
+      ],
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Arrangement + Ribbed Vase",
+          "priceDelta": 0
+        },
+        {
+          "id": "v2",
+          "label": "With Soy Candle Pairing",
+          "priceDelta": 350
+        }
+      ],
+      "colors": [
+        "Blush, Lilac & Cream"
+      ],
+      "careNotes": [
+        "Keep away from open candle flames; display slightly apart."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-1",
+      "author": "Ananya Sharma",
+      "location": "Bengaluru",
+      "product": "Blush Lily & Plush Kitty Bouquet",
+      "rating": 5,
+      "quote": "Gifted the Blush Lily & Plush Kitty bouquet for my best friend’s birthday—she kept it right on her bedside shelf because it looks adorable and never wilts!"
+    },
+    {
+      "id": "rev-2",
+      "author": "Elena Vance",
+      "location": "Austin, TX",
+      "product": "Sacred Pink Lotus LED Lamp",
+      "rating": 5,
+      "quote": "The warm fairy lights winding up the lotus stem turn my reading corner into a sanctuary at night. Everyone asks where I found such a unique handmade lamp."
+    },
+    {
+      "id": "rev-3",
+      "author": "Meera Kapoor",
+      "location": "Mumbai",
+      "product": "Single Tulip Keepsake Gift Box",
+      "rating": 5,
+      "quote": "Ordered 10 single tulip boxes for bridesmaid thank-yous. The ribbon, little lights, and velvety petals felt so personal and thoughtful."
+    }
+  ],
+  "customers": [
+    {
+      "id": "cust-1",
+      "name": "Ananya Sharma",
+      "email": "ananya.sharma@example.com",
+      "role": "customer",
+      "city": "Bengaluru",
+      "address": "14 Indiranagar, 12th Main, Bengaluru 560038",
+      "ordersCount": 2,
+      "totalSpent": 3547,
+      "joinedAt": "2026-08-14"
+    },
+    {
+      "id": "cust-2",
+      "name": "Elena Vance",
+      "email": "elena.vance@example.com",
+      "role": "customer",
+      "city": "Austin, TX",
+      "address": "902 Barton Springs Rd, Austin 78704",
+      "ordersCount": 3,
+      "totalSpent": 4899,
+      "joinedAt": "2026-09-02"
+    },
+    {
+      "id": "cust-3",
+      "name": "Meera Kapoor",
+      "email": "meera.kapoor@example.com",
+      "role": "customer",
+      "city": "Mumbai",
+      "address": "21 Pali Hill, Bandra West, Mumbai 400050",
+      "ordersCount": 1,
+      "totalSpent": 1799,
+      "joinedAt": "2026-10-11"
+    },
+    {
+      "id": "cust-4",
+      "name": "Rohan Kulkarni",
+      "email": "rohan.k@example.com",
+      "role": "customer",
+      "city": "Pune",
+      "address": "7 Koregaon Park Lane, Pune 411001",
+      "ordersCount": 4,
+      "totalSpent": 5996,
+      "joinedAt": "2026-07-22"
+    }
+  ],
+  "orders": [
+    {
+      "id": "BC-2026-1042",
+      "customerName": "Ananya Sharma",
+      "customerEmail": "ananya.sharma@example.com",
+      "shippingAddress": "14 Indiranagar, 12th Main, Bengaluru 560038",
+      "date": "Nov 19, 2026",
+      "status": "In Transit",
+      "stepIndex": 2,
+      "total": 2248,
+      "estimatedDelivery": "Nov 28, 2026",
+      "carrier": "Aakaar Priority Studio Courier",
+      "trackingCode": "TRK-8841-BLC",
+      "items": [
+        {
+          "productId": "bc-001",
+          "name": "Blush Lily & Plush Kitty Bouquet",
+          "variant": "Standard Plush + 3 Lilies",
+          "quantity": 1,
+          "price": 1749,
+          "image": "/images/plush-kitty-lily-pink.jpg"
+        },
+        {
+          "productId": "bc-007",
+          "name": "Botanical Garden Bookmark Set",
+          "variant": "Set of 3 Assorted Blooms",
+          "quantity": 1,
+          "price": 499,
+          "image": "/images/diy-flower-bookmarks.jpg"
+        }
+      ]
+    },
+    {
+      "id": "BC-2026-0987",
+      "customerName": "Ananya Sharma",
+      "customerEmail": "ananya.sharma@example.com",
+      "shippingAddress": "14 Indiranagar, 12th Main, Bengaluru 560038",
+      "date": "Oct 28, 2026",
+      "status": "Delivered",
+      "stepIndex": 3,
+      "total": 1299,
+      "estimatedDelivery": "Delivered Nov 03, 2026",
+      "carrier": "Aakaar Priority Studio Courier",
+      "trackingCode": "TRK-7719-BLC",
+      "items": [
+        {
+          "productId": "bc-005",
+          "name": "Sunlit Meadow Shadowbox Frame",
+          "variant": "8×10 White Frame",
+          "quantity": 1,
+          "price": 1299,
+          "image": "/images/sunflower-shadowbox.jpg"
+        }
+      ]
+    },
+    {
+      "id": "BC-2026-1055",
+      "customerName": "Elena Vance",
+      "customerEmail": "elena.vance@example.com",
+      "shippingAddress": "902 Barton Springs Rd, Austin 78704",
+      "date": "Nov 24, 2026",
+      "status": "Handcrafting in Studio",
+      "stepIndex": 1,
+      "total": 1449,
+      "estimatedDelivery": "Dec 03, 2026",
+      "carrier": "Aakaar Priority Studio Courier",
+      "trackingCode": "TRK-9012-BLC",
+      "items": [
+        {
+          "productId": "bc-002",
+          "name": "Sacred Pink Lotus LED Lamp",
+          "variant": "Warm White LED (USB/Battery)",
+          "quantity": 1,
+          "price": 1449,
+          "image": "/images/pink-lotus-led-lamp.jpg"
+        }
+      ]
+    }
+  ]
+}
