@@ -17,5 +17,39 @@ services:
       timeout: 5s
       retries: 5
 
+  backend:
+    profiles: ["fullstack"]
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: aakaar_backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production-aakaar-2026}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@aakaar.studio}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-AakaarAdmin@2026}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-aakaar}:${POSTGRES_PASSWORD:-aakaar_dev_pw}@postgres:5432/${POSTGRES_DB:-aakaar_db}
+      CORS_ORIGINS: http://localhost:3000,http://localhost,http://localhost:5173
+    ports:
+      - "8000:8000"
+
+  frontend:
+    profiles: ["fullstack"]
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ""
+    container_name: aakaar_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
 volumes:
   aakaar_pgdata:

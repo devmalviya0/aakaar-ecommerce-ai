@@ -269,3 +269,43 @@ def test_phase7_ml_endpoints_and_recommendations():
     assert len(ml_body["forecasting"]["forecast"]) == 4
     assert ml_body["forecasting"]["chartPng"].startswith("data:image/png;base64,")
     assert len(ml_body["inventoryIntelligence"]["recommendations"]) > 0
+
+
+def test_phase8_security_headers_and_oversell_protection():
+    health = client.get("/api/health")
+    assert health.status_code == 200
+    assert health.json()["version"] == "1.0.0"
+    assert health.headers.get("X-Content-Type-Options") == "nosniff"
+    assert health.headers.get("X-Frame-Options") == "SAMEORIGIN"
+    assert health.headers.get("Referrer-Policy") == "strict-origin-when-cross-origin"
+    assert float(health.headers.get("X-Process-Time-Ms", "-1")) >= 0
+
+    # Pydantic max-quantity guard (422) & DB stock oversell guard (400) leave stock intact
+    before = client.get("/api/products/blush-lily-plush-kitty-bouquet").json()["stock"]
+    excessive = client.post(
+        "/api/orders",
+        json={
+            "fullName": "Test Buyer",
+            "email": "testbuyer@example.com",
+            "address": "10 MG Road",
+            "city": "Bengaluru",
+            "postalCode": "560001",
+            "items": [{"productId": "bc-001", "quantity": 999}],
+        },
+    )
+    assert excessive.status_code == 422
+
+    oversell = client.post(
+        "/api/orders",
+        json={
+            "fullName": "Test Buyer",
+            "email": "testbuyer@example.com",
+            "address": "10 MG Road",
+            "city": "Bengaluru",
+            "postalCode": "560001",
+            "items": [{"productId": "bc-001", "quantity": before + 1}],
+        },
+    )
+    assert oversell.status_code == 400
+    after = client.get("/api/products/blush-lily-plush-kitty-bouquet").json()["stock"]
+    assert after == before

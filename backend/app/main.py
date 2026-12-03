@@ -1,6 +1,8 @@
 from contextlib import asynccontextmanager
-from fastapi import Depends, FastAPI
+import time
+from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
@@ -29,7 +31,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     title=settings.app_name,
-    version="0.7.0",
+    version="1.0.0",
     description=(
         "REST API backend for Aakaar (by Sidhi) — Handmade Pipe Cleaner Flowers, "
         "LED Floral Lamps, and Botanical Decor backed by PostgreSQL + Pandas + Scikit-learn ML."
@@ -39,6 +41,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,
@@ -46,6 +49,18 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def add_security_and_timing_headers(request: Request, call_next):
+    start = time.perf_counter()
+    response = await call_next(request)
+    elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
+    response.headers["X-Process-Time-Ms"] = str(elapsed_ms)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return response
 
 
 @app.get("/api/health", tags=["System"])
@@ -62,7 +77,8 @@ def health_check(db: Session = Depends(get_db)):
         "status": "ok",
         "service": settings.app_name,
         "environment": settings.app_env,
-        "phase": "Phase 7 — Machine Learning Intelligence",
+        "version": "1.0.0",
+        "phase": "Phase 8 — Production Ready (v1.0.0)",
         "database": db_status,
     }
 
