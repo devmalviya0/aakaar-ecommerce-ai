@@ -3,7 +3,7 @@ import time
 from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
-from sqlalchemy import text
+from sqlalchemy import inspect, text
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
@@ -18,7 +18,8 @@ from app.routers import admin, analytics, auth, catalog, ml, orders
 async def lifespan(_app: FastAPI):
     """Ensure tables exist and seed initial catalog when database is reachable."""
     try:
-        Base.metadata.create_all(bind=engine)
+        if not inspect(engine).has_table("categories"):
+            Base.metadata.create_all(bind=engine)
         db = SessionLocal()
         try:
             seed_database(db)
@@ -77,6 +78,7 @@ def health_check(db: Session = Depends(get_db)):
         "status": "ok",
         "service": settings.app_name,
         "environment": settings.app_env,
+        "runtime": "vercel-serverless" if settings.is_serverless else "asgi",
         "version": "1.0.0",
         "phase": "Phase 8 — Production Ready (v1.0.0)",
         "database": db_status,

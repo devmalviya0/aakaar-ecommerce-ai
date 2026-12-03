@@ -20,6 +20,11 @@ Aakaar (by Sidhi) is an editorial, full-stack e-commerce and business intelligen
 7. **Phase 7 (Done)**: Machine Learning modules (Scikit-learn K-Means customer segmentation, LinearRegression demand forecasting, TF-IDF cosine recommendations, and inventory intelligence)
 8. **Phase 8 (Done — Production Ready v1.0.0)**: Automated backend & frontend tests, route code-splitting, FastAPI GZip + security headers, Nginx SPA reverse-proxy Dockerfiles, full-stack Compose, and GitHub Actions CI
 
+## Deploying on Vercel (Multi-Service)
+Root `vercel.json` deploys both `frontend` (Vite SPA) and `backend` (FastAPI + ML) under one domain via Vercel Services (`/api/(.*)` → `backend`, `/(.*)` → `frontend`).
+- See [VERCEL_DEPLOYMENT.md](docs/VERCEL_DEPLOYMENT.md) for Neon/Supabase PostgreSQL setup and required environment variables.
+- Local full-stack Vercel test: `npx vercel dev`
+
 ## Running Full Stack with Docker
 ### Database Only (Local Dev Mode)
 ```bash

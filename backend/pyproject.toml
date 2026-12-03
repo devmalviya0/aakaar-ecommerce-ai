@@ -1,0 +1,8 @@
+[project]
+name = "aakaar-api"
+version = "1.0.0"
+description = "FastAPI + PostgreSQL + Pandas + Scikit-learn ML backend for Aakaar (by Sidhi)"
+requires-python = ">=3.10,<3.13"
+
+[tool.vercel]
+entrypoint = "app.main:app"

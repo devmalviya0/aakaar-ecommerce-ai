@@ -309,3 +309,20 @@ def test_phase8_security_headers_and_oversell_protection():
     assert oversell.status_code == 400
     after = client.get("/api/products/blush-lily-plush-kitty-bouquet").json()["stock"]
     assert after == before
+
+
+def test_vercel_serverless_database_url_normalization():
+    from app.core.config import normalize_database_url
+
+    assert (
+        normalize_database_url("postgres://user:pass@ep-cool-host.neon.tech/neondb?sslmode=require")
+        == "postgresql+psycopg://user:pass@ep-cool-host.neon.tech/neondb?sslmode=require"
+    )
+    assert (
+        normalize_database_url("postgresql://user:pass@db.supabase.co:5432/postgres")
+        == "postgresql+psycopg://user:pass@db.supabase.co:5432/postgres"
+    )
+    assert (
+        normalize_database_url("postgresql+psycopg://aakaar:pw@localhost:5432/aakaar_db")
+        == "postgresql+psycopg://aakaar:pw@localhost:5432/aakaar_db"
+    )

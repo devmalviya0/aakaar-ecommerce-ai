@@ -1,8 +1,11 @@
 import base64
 from io import BytesIO
 import json
+import os
+import tempfile
 from typing import Any
 
+os.environ.setdefault("MPLCONFIGDIR", os.path.join(tempfile.gettempdir(), "matplotlib"))
 import matplotlib
 
 matplotlib.use("Agg")

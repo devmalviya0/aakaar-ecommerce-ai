@@ -1,8 +1,5 @@
 const rawBaseUrl = import.meta.env.VITE_API_BASE_URL;
-const API_BASE_URL = (rawBaseUrl === undefined ? 'http://127.0.0.1:8000' : rawBaseUrl).replace(
-  /\/$/,
-  ''
-);
+const API_BASE_URL = (rawBaseUrl === undefined ? '' : rawBaseUrl).replace(/\/$/, '');
 const TOKEN_KEY = 'aakaar_jwt_token';
 
 export function getAuthToken() {
