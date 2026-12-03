@@ -16,6 +16,8 @@ __pycache__/
 backend/.venv/
 .pytest_cache/
 backend/.pytest_cache/
+test_aakaar.db
+backend/test_aakaar.db
 venv/
 env/
 

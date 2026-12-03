@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     admin_email: str = "admin@aakaar.studio"
     admin_password: str = "AakaarAdmin@2026"
+    database_url: str = "postgresql+psycopg://aakaar:aakaar_dev_pw@localhost:5432/aakaar_db"
 
     model_config = SettingsConfigDict(
         env_file=str(BASE_DIR / ".env"),

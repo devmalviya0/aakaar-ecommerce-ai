@@ -1,18 +1,45 @@
 from fastapi.testclient import TestClient
 import pytest
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
 
 from app.core.config import settings
-from app.main import app
-from app.services.store import store
+from app.db.base import Base
+from app.db.seed import seed_database
+from app.db.session import get_db
+import app.models  # noqa: F401
+from app.main import app as fastapi_app
+
+TEST_DB_PATH = "sqlite:///./test_aakaar.db"
+test_engine = create_engine(TEST_DB_PATH, connect_args={"check_same_thread": False})
+TestingSessionLocal = sessionmaker(bind=test_engine, autocommit=False, autoflush=False)
+
+
+def override_get_db():
+    db = TestingSessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+
+fastapi_app.dependency_overrides[get_db] = override_get_db
 
 
 @pytest.fixture(autouse=True)
-def reset_store_between_tests():
-    store.reset()
+def setup_test_database():
+    Base.metadata.drop_all(bind=test_engine)
+    Base.metadata.create_all(bind=test_engine)
+    db = TestingSessionLocal()
+    try:
+        seed_database(db)
+    finally:
+        db.close()
     yield
+    Base.metadata.drop_all(bind=test_engine)
 
 
-client = TestClient(app)
+client = TestClient(fastapi_app)
 
 
 def test_health_check():
@@ -20,6 +47,7 @@ def test_health_check():
     assert res.status_code == 200
     body = res.json()
     assert body["status"] == "ok"
+    assert body["database"] == "connected"
     assert body["service"] == "Aakaar API"
 
 
@@ -36,8 +64,12 @@ def test_catalog_categories_and_products():
     assert filtered.status_code == 200
     assert len(filtered.json()) == 3
 
+    searched = client.get("/api/products", params={"q": "Lotus"})
+    assert searched.status_code == 200
+    assert len(searched.json()) >= 2
 
-def test_product_detail_and_review_creation():
+
+def test_product_detail_and_review_persistence():
     detail = client.get("/api/products/blush-lily-plush-kitty-bouquet")
     assert detail.status_code == 200
     product = detail.json()
@@ -70,6 +102,10 @@ def test_register_login_and_admin_guard():
     assert reg.status_code == 201
     cust_token = reg.json()["access_token"]
 
+    me = client.get("/api/auth/me", headers={"Authorization": f"Bearer {cust_token}"})
+    assert me.status_code == 200
+    assert me.json()["email"] == "neha@example.com"
+
     # Customer must be blocked from Admin routes (403 Forbidden)
     blocked = client.get(
         "/api/admin/overview",
@@ -82,7 +118,7 @@ def test_register_login_and_admin_guard():
     assert unauth.status_code == 401
 
 
-def test_admin_crud_and_order_flow():
+def test_admin_crud_and_transactional_order_flow():
     admin_login = client.post(
         "/api/auth/login",
         json={
@@ -108,6 +144,15 @@ def test_admin_crud_and_order_flow():
     assert created.status_code == 201
     new_prod = created.json()
 
+    # Edit product price as Admin
+    edited = client.patch(
+        f"/api/admin/products/{new_prod['id']}",
+        headers=admin_headers,
+        json={"price": 950},
+    )
+    assert edited.status_code == 200
+    assert edited.json()["price"] == 950
+
     # Place customer order and verify stock deduction + server-side total
     order_res = client.post(
         "/api/orders",
@@ -122,7 +167,11 @@ def test_admin_crud_and_order_flow():
     )
     assert order_res.status_code == 201
     order = order_res.json()
-    assert order["total"] == 899 * 2  # >= 1499 so free shipping applies
+    assert order["total"] == 950 * 2  # >= 1499 so free shipping applies
+
+    # Verify stock deducted in DB (5 -> 3)
+    refreshed = client.get(f"/api/products/{new_prod['slug']}").json()
+    assert refreshed["stock"] == 3
 
     # Track order publicly
     track = client.get(f"/api/orders/track/{order['id']}")

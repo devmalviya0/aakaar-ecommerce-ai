@@ -1,16 +1,26 @@
+from datetime import datetime, timezone
 from typing import Optional
-from fastapi import APIRouter, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy import func, or_
+from sqlalchemy.orm import Session
 
+from app.db.session import get_db
+from app.models.catalog import Category, Product, Review
 from app.schemas.catalog import CategoryOut, ProductOut, ReviewCreate, ReviewOut
-from app.services.store import store
 
 router = APIRouter(prefix="/api", tags=["Catalog & Reviews"])
 
 
 @router.get("/categories", response_model=list[CategoryOut])
-def get_categories():
-    """Return all floral & decor categories with live arrangement counts."""
-    return store.list_categories()
+def get_categories(db: Session = Depends(get_db)):
+    """Return all floral & decor categories with live SQL product counts."""
+    counts = dict(
+        db.query(Product.category_slug, func.count(Product.id))
+        .group_by(Product.category_slug)
+        .all()
+    )
+    categories = db.query(Category).all()
+    return [cat.to_dict(item_count=counts.get(cat.slug, 0)) for cat in categories]
 
 
 @router.get("/products", response_model=list[ProductOut])
@@ -19,56 +29,61 @@ def list_products(
     q: Optional[str] = Query(default=None),
     sort: Optional[str] = Query(default="featured"),
     featured: Optional[bool] = Query(default=None),
+    limit: int = Query(default=100, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
+    db: Session = Depends(get_db),
 ):
-    """List products with optional category, search keyword, featured flag, and sorting."""
-    items = list(store.products)
+    """Query products using SQL filtering, search, sorting, and pagination."""
+    query = db.query(Product)
 
     if category and category != "all":
-        items = [p for p in items if p["category"] == category]
+        query = query.filter(Product.category_slug == category)
 
     if featured is not None:
-        items = [p for p in items if p["isFeatured"] is featured]
+        query = query.filter(Product.is_featured.is_(featured))
 
     if q and q.strip():
-        needle = q.strip().lower()
-        items = [
-            p
-            for p in items
-            if needle in p["name"].lower()
-            or needle in p["shortDescription"].lower()
-            or needle in p["categoryLabel"].lower()
-        ]
+        pattern = f"%{q.strip()}%"
+        query = query.filter(
+            or_(
+                Product.name.ilike(pattern),
+                Product.short_description.ilike(pattern),
+                Product.category_label.ilike(pattern),
+            )
+        )
 
     if sort == "price-asc":
-        items.sort(key=lambda p: p["price"])
+        query = query.order_by(Product.price.asc())
     elif sort == "price-desc":
-        items.sort(key=lambda p: p["price"], reverse=True)
+        query = query.order_by(Product.price.desc())
     elif sort == "popular":
-        items.sort(key=lambda p: p["reviewCount"], reverse=True)
+        query = query.order_by(Product.review_count.desc())
     else:
-        items.sort(key=lambda p: p["isFeatured"], reverse=True)
+        query = query.order_by(Product.is_featured.desc(), Product.id.asc())
 
-    return items
+    rows = query.offset(offset).limit(limit).all()
+    return [row.to_dict() for row in rows]
 
 
 @router.get("/products/{slug}", response_model=ProductOut)
-def get_product_detail(slug: str):
+def get_product_detail(slug: str, db: Session = Depends(get_db)):
     """Fetch a single product by its URL slug."""
-    product = store.get_product_by_slug(slug)
+    product = db.query(Product).filter(Product.slug == slug).first()
     if not product:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Product '{slug}' not found.",
         )
-    return product
+    return product.to_dict()
 
 
 @router.get("/products/{product_id}/reviews", response_model=list[ReviewOut])
-def get_product_reviews(product_id: str):
+def get_product_reviews(product_id: str, db: Session = Depends(get_db)):
     """Fetch customer reviews for a specific product."""
-    if not store.get_product_by_id(product_id):
+    if not db.query(Product).filter(Product.id == product_id).first():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Product not found.")
-    return store.list_reviews_for_product(product_id)
+    reviews = db.query(Review).filter(Review.product_id == product_id).all()
+    return [r.to_dict() for r in reviews]
 
 
 @router.post(
@@ -76,26 +91,30 @@ def get_product_reviews(product_id: str):
     response_model=ReviewOut,
     status_code=status.HTTP_201_CREATED,
 )
-def add_product_review(product_id: str, payload: ReviewCreate):
-    """Publish a customer review and recalculate the product's average rating."""
-    product = store.get_product_by_id(product_id)
+def add_product_review(
+    product_id: str, payload: ReviewCreate, db: Session = Depends(get_db)
+):
+    """Persist a customer review and atomically update the product's rating."""
+    product = db.query(Product).filter(Product.id == product_id).first()
     if not product:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Product not found.")
 
-    review = {
-        "id": f"rev-{len(store.reviews) + 1}",
-        "productId": product_id,
-        "author": payload.author.strip(),
-        "location": payload.location.strip(),
-        "product": product["name"],
-        "rating": payload.rating,
-        "quote": payload.quote.strip(),
-    }
-    store.reviews.insert(0, review)
+    review = Review(
+        id=f"rev-{int(datetime.now(timezone.utc).timestamp() * 1000)}",
+        product_id=product_id,
+        author=payload.author.strip(),
+        location=payload.location.strip(),
+        product_name=product.name,
+        rating=payload.rating,
+        quote=payload.quote.strip(),
+    )
+    db.add(review)
 
-    prev_count = product["reviewCount"]
+    prev_count = product.review_count
     new_count = prev_count + 1
-    new_avg = round((product["rating"] * prev_count + payload.rating) / new_count, 1)
-    product["reviewCount"] = new_count
-    product["rating"] = new_avg
-    return review
+    product.review_count = new_count
+    product.rating = round((product.rating * prev_count + payload.rating) / new_count, 1)
+
+    db.commit()
+    db.refresh(review)
+    return review.to_dict()
