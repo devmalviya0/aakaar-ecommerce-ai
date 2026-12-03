@@ -16,10 +16,12 @@ import {
   X,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import SalesAnalyticsTab from '../components/admin/SalesAnalyticsTab';
 import Badge from '../components/common/Badge';
 import SectionHeader from '../components/common/SectionHeader';
 import { useStore } from '../context/StoreContext';
 import { ORDER_STATUS_FLOW } from '../data/sampleProducts';
+import { getAuthToken } from '../services/apiClient';
 import { formatINR } from '../utils/currency';
 import { validateProductForm } from '../utils/validators';
 
@@ -159,7 +161,7 @@ export default function AdminPage() {
     }
   };
 
-  if (!currentUser || currentUser.role !== 'admin') {
+  if (!currentUser || currentUser.role !== 'admin' || !getAuthToken()) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center animate-fade-up">
         <div className="rounded-3xl border border-ivory-border bg-white/85 p-10 shadow-card space-y-4">
@@ -760,36 +762,12 @@ export default function AdminPage() {
       )}
 
       {activeTab === 'reports' && (
-        <div className="rounded-3xl border border-ivory-border bg-white/80 p-7 shadow-card space-y-6">
-          <div>
-            <h2 className="font-serif text-2xl font-medium text-charcoal">
-              Sales Report Snapshot (Pre-ML)
-            </h2>
-            <p className="text-xs text-charcoal-muted">
-              Live revenue summary from PostgreSQL. In Phases 6–7, Python, Pandas, and Scikit-learn will power K-Means segmentation, demand forecasting, and recommendations.
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl border border-ivory-border bg-ivory-dark/50 p-5">
-              <p className="text-xs text-charcoal-muted">Average Order Value</p>
-              <p className="mt-2 font-serif text-3xl font-semibold text-forest">
-                {orders.length ? formatINR(Math.round(metrics.totalSales / orders.length)) : '₹0'}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-ivory-border bg-ivory-dark/50 p-5">
-              <p className="text-xs text-charcoal-muted">Top Rated Bouquet</p>
-              <p className="mt-2 font-serif text-2xl font-medium text-charcoal">
-                {products[0]?.name}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-ivory-border bg-ivory-dark/50 p-5">
-              <p className="text-xs text-charcoal-muted">Catalog Stock Value</p>
-              <p className="mt-2 font-serif text-3xl font-semibold text-forest">
-                {formatINR(products.reduce((sum, p) => sum + p.price * p.stock, 0))}
-              </p>
-            </div>
-          </div>
-        </div>
+        <SalesAnalyticsTab
+          products={products}
+          orders={orders}
+          showToast={showToast}
+          onReauth={handleAdminSignIn}
+        />
       )}
 
       {/* Edit Product Modal */}

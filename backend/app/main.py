@@ -9,7 +9,7 @@ from app.db.base import Base
 from app.db.seed import seed_database
 from app.db.session import SessionLocal, engine, get_db
 import app.models  # noqa: F401
-from app.routers import admin, auth, catalog, orders
+from app.routers import admin, analytics, auth, catalog, orders
 
 
 @asynccontextmanager
@@ -29,10 +29,10 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     title=settings.app_name,
-    version="0.5.0",
+    version="0.6.0",
     description=(
         "REST API backend for Aakaar (by Sidhi) — Handmade Pipe Cleaner Flowers, "
-        "LED Floral Lamps, and Botanical Decor backed by PostgreSQL + SQLAlchemy."
+        "LED Floral Lamps, and Botanical Decor backed by PostgreSQL + SQLAlchemy + Pandas Analytics."
     ),
     docs_url="/docs",
     redoc_url="/redoc",
@@ -62,7 +62,7 @@ def health_check(db: Session = Depends(get_db)):
         "status": "ok",
         "service": settings.app_name,
         "environment": settings.app_env,
-        "phase": "Phase 5 — Full-Stack E-Commerce Integration",
+        "phase": "Phase 6 — Data Collection & Sales Analytics",
         "database": db_status,
     }
 
@@ -71,3 +71,4 @@ app.include_router(auth.router)
 app.include_router(catalog.router)
 app.include_router(orders.router)
 app.include_router(admin.router)
+app.include_router(analytics.router)

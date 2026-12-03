@@ -110,4 +110,25 @@ export const apiClient = {
       body: JSON.stringify({ status }),
     }),
   adminListCustomers: () => request('/api/admin/customers'),
+
+  adminAnalyticsSummary: () => request('/api/admin/analytics/summary'),
+  adminAnalyticsCharts: () => request('/api/admin/analytics/charts'),
+  adminExportDatasetCsv: async (dataset) => {
+    const token = getAuthToken();
+    const response = await fetch(`${API_BASE_URL}/api/admin/analytics/export/${dataset}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!response.ok) {
+      throw new Error(`Export failed (${response.status})`);
+    }
+    const blob = await response.blob();
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `aakaar_${dataset}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(url);
+  },
 };

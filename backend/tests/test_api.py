@@ -198,3 +198,42 @@ def test_admin_crud_and_transactional_order_flow():
     )
     assert status_res.status_code == 200
     assert client.get(f"/api/orders/track/{order['id']}").json()["status"] == "In Transit"
+
+
+def test_phase6_analytics_endpoints_and_csv_export():
+    # Unauthenticated request must be blocked
+    assert client.get("/api/admin/analytics/summary").status_code == 401
+
+    admin_login = client.post(
+        "/api/auth/login",
+        json={
+            "email": settings.admin_email,
+            "password": settings.admin_password,
+        },
+    )
+    admin_headers = {"Authorization": f"Bearer {admin_login.json()['access_token']}"}
+
+    summary_res = client.get("/api/admin/analytics/summary", headers=admin_headers)
+    assert summary_res.status_code == 200
+    summary = summary_res.json()
+    assert summary["pipelineEngine"] == "Pandas + NumPy + SQLAlchemy"
+    assert summary["kpis"]["totalOrders"] >= 3
+    assert summary["kpis"]["totalRevenue"] > 0
+    assert len(summary["categoryBreakdown"]) == 6
+    assert len(summary["priceDistribution"]) == 4
+    assert len(summary["rfmCustomers"]) >= 4
+
+    charts_res = client.get("/api/admin/analytics/charts", headers=admin_headers)
+    assert charts_res.status_code == 200
+    charts_payload = charts_res.json()
+    assert charts_payload["charts"]["categoryRevenuePng"].startswith("data:image/png;base64,")
+    assert charts_payload["charts"]["inventoryDistributionPng"].startswith("data:image/png;base64,")
+    assert len(charts_payload["charts"]["categoryRevenuePlotly"]["data"]) == 1
+
+    csv_orders = client.get("/api/admin/analytics/export/orders", headers=admin_headers)
+    assert csv_orders.status_code == 200
+    assert "text/csv" in csv_orders.headers["content-type"]
+    assert "customerName" in csv_orders.text
+
+    invalid_csv = client.get("/api/admin/analytics/export/unknown", headers=admin_headers)
+    assert invalid_csv.status_code == 400

@@ -84,7 +84,10 @@ export function StoreProvider({ children }) {
 
   const hydrateUserSession = useCallback(async () => {
     const token = getAuthToken();
-    if (!token) return;
+    if (!token) {
+      setCurrentUser(null);
+      return;
+    }
     try {
       const me = await apiClient.getMe();
       setCurrentUser(me);
