@@ -9,12 +9,14 @@ import {
   Ruler,
   ShieldCheck,
   ShoppingBag,
+  Sparkles,
   Star,
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import Badge from '../components/common/Badge';
 import ProductCard from '../components/common/ProductCard';
 import { useStore } from '../context/StoreContext';
+import { apiClient } from '../services/apiClient';
 import { formatINR } from '../utils/currency';
 
 export default function ProductDetailsPage() {
@@ -37,6 +39,7 @@ export default function ProductDetailsPage() {
   });
   const [reviewError, setReviewError] = useState('');
   const [submittingReview, setSubmittingReview] = useState(false);
+  const [mlRecs, setMlRecs] = useState([]);
 
   useEffect(() => {
     setActiveImage(product.gallery[0]);
@@ -44,6 +47,21 @@ export default function ProductDetailsPage() {
     setSelectedColor(product.colors[0]);
     setQuantity(1);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    let active = true;
+    apiClient
+      .getProductRecommendations(product.slug, 3)
+      .then((res) => {
+        if (active && Array.isArray(res?.recommendations)) {
+          setMlRecs(res.recommendations);
+        }
+      })
+      .catch(() => {
+        if (active) setMlRecs([]);
+      });
+    return () => {
+      active = false;
+    };
   }, [product]);
 
   const isWishlisted = wishlistIds.includes(product.id);
@@ -387,16 +405,33 @@ export default function ProductDetailsPage() {
       </section>
 
       <section className="mt-20 border-t border-ivory-border pt-14">
-        <div className="mb-8 flex items-end justify-between">
-          <h2 className="font-serif text-3xl font-medium text-charcoal">Pair With Other Blooms</h2>
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            {mlRecs.length > 0 && (
+              <span className="mb-1.5 inline-flex items-center gap-1.5 rounded-full bg-sage-light/30 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-forest">
+                <Sparkles className="h-3 w-3" />
+                Recommended via TF-IDF Similarity
+              </span>
+            )}
+            <h2 className="font-serif text-3xl font-medium text-charcoal">Pair With Other Blooms</h2>
+          </div>
           <Link to="/shop" className="text-xs font-semibold uppercase tracking-[0.14em] text-forest hover:underline">
             Shop All →
           </Link>
         </div>
         <div className="grid gap-8 md:grid-cols-3">
-          {related.map((item) => (
-            <ProductCard key={item.id} product={item} />
-          ))}
+          {(mlRecs.length > 0 ? mlRecs : related.map((item) => ({ product: item, similarityScore: null }))).map(
+            ({ product: item, similarityScore }) => (
+              <div key={item.id} className="space-y-2">
+                {similarityScore !== null && (
+                  <p className="text-[11px] font-medium text-sage-dark">
+                    {similarityScore}% style & craft match
+                  </p>
+                )}
+                <ProductCard product={item} />
+              </div>
+            )
+          )}
         </div>
       </section>
     </div>

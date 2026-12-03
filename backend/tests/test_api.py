@@ -237,3 +237,35 @@ def test_phase6_analytics_endpoints_and_csv_export():
 
     invalid_csv = client.get("/api/admin/analytics/export/unknown", headers=admin_headers)
     assert invalid_csv.status_code == 400
+
+
+def test_phase7_ml_endpoints_and_recommendations():
+    # Public TF-IDF product recommendation endpoint
+    rec_res = client.get("/api/products/blush-lily-plush-kitty-bouquet/recommendations", params={"limit": 3})
+    assert rec_res.status_code == 200
+    rec_body = rec_res.json()
+    assert len(rec_body["recommendations"]) == 3
+    assert rec_body["recommendations"][0]["product"]["id"] != "bc-001"
+    assert rec_body["recommendations"][0]["similarityScore"] >= 0
+
+    # Admin ML routes must block unauthenticated access
+    assert client.get("/api/admin/ml/overview").status_code == 401
+
+    admin_login = client.post(
+        "/api/auth/login",
+        json={
+            "email": settings.admin_email,
+            "password": settings.admin_password,
+        },
+    )
+    admin_headers = {"Authorization": f"Bearer {admin_login.json()['access_token']}"}
+
+    ml_res = client.get("/api/admin/ml/overview", headers=admin_headers)
+    assert ml_res.status_code == 200
+    ml_body = ml_res.json()
+    assert ml_body["modelsReady"] == 4
+    assert ml_body["segmentation"]["k"] >= 1
+    assert ml_body["segmentation"]["chartPng"].startswith("data:image/png;base64,")
+    assert len(ml_body["forecasting"]["forecast"]) == 4
+    assert ml_body["forecasting"]["chartPng"].startswith("data:image/png;base64,")
+    assert len(ml_body["inventoryIntelligence"]["recommendations"]) > 0

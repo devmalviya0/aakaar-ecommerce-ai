@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   BarChart3,
   Box,
+  Brain,
   FolderPlus,
   IndianRupee,
   LayoutDashboard,
@@ -16,6 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import MlIntelligenceTab from '../components/admin/MlIntelligenceTab';
 import SalesAnalyticsTab from '../components/admin/SalesAnalyticsTab';
 import Badge from '../components/common/Badge';
 import SectionHeader from '../components/common/SectionHeader';
@@ -33,6 +35,7 @@ const TABS = [
   { id: 'orders', label: 'Orders', icon: PackageCheck },
   { id: 'customers', label: 'Customers', icon: Users },
   { id: 'reports', label: 'Sales Reports', icon: BarChart3 },
+  { id: 'ml', label: 'ML Intelligence', icon: Brain },
 ];
 
 const SAMPLE_IMAGES = [
@@ -766,6 +769,14 @@ export default function AdminPage() {
           products={products}
           orders={orders}
           showToast={showToast}
+          onReauth={handleAdminSignIn}
+        />
+      )}
+
+      {activeTab === 'ml' && (
+        <MlIntelligenceTab
+          orders={orders}
+          products={products}
           onReauth={handleAdminSignIn}
         />
       )}

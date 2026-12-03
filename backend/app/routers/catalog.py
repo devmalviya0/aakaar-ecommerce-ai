@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.db.session import get_db
 from app.models.catalog import Category, Product, Review
 from app.schemas.catalog import CategoryOut, ProductOut, ReviewCreate, ReviewOut
+from app.services.ml_models import recommend_similar_products
 
 router = APIRouter(prefix="/api", tags=["Catalog & Reviews"])
 
@@ -75,6 +76,26 @@ def get_product_detail(slug: str, db: Session = Depends(get_db)):
             detail=f"Product '{slug}' not found.",
         )
     return product.to_dict()
+
+
+@router.get("/products/{slug_or_id}/recommendations")
+def get_product_recommendations(
+    slug_or_id: str,
+    limit: int = Query(default=3, ge=1, le=12),
+    db: Session = Depends(get_db),
+):
+    """Recommend similar handmade creations via TF-IDF + Cosine Similarity."""
+    result = recommend_similar_products(db, slug_or_id, limit=limit)
+    if not result["recommendations"] and not (
+        db.query(Product)
+        .filter((Product.id == slug_or_id) | (Product.slug == slug_or_id))
+        .first()
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Product '{slug_or_id}' not found.",
+        )
+    return result
 
 
 @router.get("/reviews", response_model=list[ReviewOut])

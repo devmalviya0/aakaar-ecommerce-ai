@@ -70,6 +70,8 @@ export const apiClient = {
     return request(`/api/products${qs ? `?${qs}` : ''}`);
   },
   getReviews: (limit = 12) => request(`/api/reviews?limit=${limit}`),
+  getProductRecommendations: (slugOrId, limit = 3) =>
+    request(`/api/products/${encodeURIComponent(slugOrId)}/recommendations?limit=${limit}`),
   addReview: (productId, payload) =>
     request(`/api/products/${productId}/reviews`, {
       method: 'POST',
@@ -113,6 +115,7 @@ export const apiClient = {
 
   adminAnalyticsSummary: () => request('/api/admin/analytics/summary'),
   adminAnalyticsCharts: () => request('/api/admin/analytics/charts'),
+  adminMlOverview: () => request('/api/admin/ml/overview'),
   adminExportDatasetCsv: async (dataset) => {
     const token = getAuthToken();
     const response = await fetch(`${API_BASE_URL}/api/admin/analytics/export/${dataset}`, {

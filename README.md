@@ -16,8 +16,8 @@ Aakaar (by Sidhi) is an editorial, full-stack e-commerce and business intelligen
 3. **Phase 3 (Done)**: Python FastAPI backend, REST APIs, Pydantic validation, JWT authentication, and automated pytest suite
 4. **Phase 4 (Done)**: PostgreSQL database integration, SQLAlchemy 2.0 ORM models, Alembic migrations (`alembic/`), Docker Compose (`docker-compose.yml`), and database seeding
 5. **Phase 5 (Done)**: Complete e-commerce checkout, JWT auth, inventory management, live order tracking, and full-stack React ↔ FastAPI + PostgreSQL integration
-6. **Phase 6 (Current)**: Data collection & sales analytics pipeline (Pandas, NumPy, Matplotlib, Plotly, CSV exports, and Admin Sales Analytics dashboard)
-7. **Phase 7**: Machine Learning modules (K-Means customer segmentation, demand forecasting, recommendations, inventory intelligence)
+6. **Phase 6 (Done)**: Data collection & sales analytics pipeline (Pandas, NumPy, Matplotlib, Plotly, CSV exports, and Admin Sales Analytics dashboard)
+7. **Phase 7 (Current)**: Machine Learning modules (Scikit-learn K-Means customer segmentation, LinearRegression demand forecasting, TF-IDF cosine recommendations, and inventory intelligence)
 8. **Phase 8**: Automated testing, optimization, and deployment
 
 ## Running Locally
